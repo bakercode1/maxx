@@ -1,0 +1,3050 @@
+# MAXX — V1.6 Personalisation, Premium Experience & MAXX Pro
+
+## 1. Primary Objective
+
+Refine the existing MAXX application into a premium,
+commercially credible personal development platform.
+
+This is an incremental update to the existing product,
+not a comprehensive redesign.
+
+Focus on:
+
+- Personalised account onboarding
+- Usernames and profile pictures
+- Personal reading libraries
+- Currently reading profile integration
+- Cleaner activity records
+- Improved numeracy performance statistics
+- Meaningful milestone rewards
+- Subtle Today dashboard improvements
+- MAXX Pro membership
+- Subscription management
+- Premium social accountability
+- Advanced personal insights
+- Reliable multi-user infrastructure
+
+The application should provide a genuinely useful free
+experience alongside a compelling premium membership.
+
+Preserve existing user data, functionality,
+application architecture and visual identity.
+
+Reuse existing systems wherever possible.
+
+Do not duplicate existing functionality.
+
+---
+
+## 2. Specification Priority
+
+The requirements in this document override conflicting
+instructions in earlier MAXX product specifications.
+
+Specifically:
+
+- Introduce MAXX Pro subscriptions.
+- Restrict social functionality to Pro members.
+- Keep Circle visible to free users as a locked preview.
+- Introduce a 20 XP bonus for every newly achieved milestone.
+- Remove numeracy accuracy percentages.
+- Display average correct-answer response time instead.
+- Remove the Annual Perspective section.
+- Preserve the existing 18-week Progress graph.
+- Preserve the multicoloured Diary calendar.
+- Introduce mandatory username setup for new accounts.
+- Introduce optional profile picture setup during onboarding.
+
+Do not implement previous conflicting instructions.
+
+---
+
+# PART ONE — BRAND & DESIGN PROTECTION
+
+## 3. Preserve the Existing MAXX Design
+
+The existing MAXX design is approved.
+
+Preserve:
+
+- Today dashboard layout
+- Existing daily routine card
+- Personalised greeting
+- Sidebar navigation
+- Mobile navigation
+- Typography
+- Dark green colour palette
+- Existing MAXX branding
+- Diary calendar
+- Existing 18-week Progress graph
+- Existing activity functionality
+- Existing account records
+- Existing XP history
+
+Do not introduce a comprehensive redesign.
+
+Do not turn Today into an analytics dashboard.
+
+Detailed functionality should remain within the
+appropriate existing pages.
+
+The application should feel premium, calm,
+minimal, responsive and personal.
+
+---
+
+## 4. Brand Identity
+
+Application name:
+
+maxx.
+
+Premium membership name:
+
+maxx. pro
+
+Primary tagline:
+
+Better than yesterday.
+
+Supporting brand philosophy:
+
+Develop the mind.
+
+Strengthen the body.
+
+Master yourself.
+
+Less administration. More living.
+
+### Brand Icon
+
+Preserve the approved lowercase m. logo.
+
+- Solid black background: #000000
+- Letter and full stop: #D6EBAA
+- Both characters in the same colour
+- Bold modern sans-serif typography
+- Large letterform
+- No unnecessary graphics
+- No gradients
+- No decorative effects
+
+### Colour Palette
+
+| Colour | Hex |
+|---|---|
+| Main background | #131715 |
+| Secondary surfaces | #222A23 |
+| Primary accent | #D6EBAA |
+| Secondary accent | #7D925F |
+| Primary text | #F1F2EB |
+| Secondary text | #A4AFA5 |
+| Borders | #343F35 |
+
+Retain the existing category-specific activity colours.
+
+Do not introduce a separate bright or gold colour
+scheme for Pro members.
+
+MAXX Pro should feel like a natural extension
+of the existing MAXX brand.
+
+---
+
+## 5. Premium Interaction Design
+
+Improve existing interactive elements where necessary.
+
+Introduce:
+
+- Subtle hover states
+- Responsive button press feedback
+- Clear text field focus states
+- Smooth expandable sections
+- Refined selection controls
+- Subtle progress animations
+- Consistent completion feedback
+- Appropriate loading states
+- Meaningful empty states
+
+Do not introduce excessive motion.
+
+Respect reduced-motion accessibility preferences.
+
+Use progressive disclosure to provide functionality
+without overcrowding the interface.
+
+The product should feel handcrafted and cohesive,
+rather than resembling a generic application template.
+
+---
+
+# PART TWO — USER ACCOUNTS & ONBOARDING
+
+## 6. Multi-User Infrastructure
+
+Before introducing additional account functionality,
+audit the existing authentication and database systems.
+
+MAXX must support multiple independent users
+accessing the application simultaneously.
+
+Ensure:
+
+- Each user has an independent authenticated identity.
+- Each user has an individual profile.
+- Each user has independent activities.
+- Each user has independent XP and levels.
+- Each user has an independent diary.
+- Each user has an independent reading library.
+- Each user has independent account preferences.
+- Each user has independent subscription entitlements.
+
+One user's login or logout must not interfere with
+another user's independent authenticated session.
+
+Use the existing supported authentication provider.
+
+For Base44, reuse supported authentication,
+database and backend capabilities.
+
+Do not implement an unnecessary custom
+authentication system.
+
+Do not create duplicate user databases.
+
+Resolve existing multi-user authentication issues
+before introducing payment processing.
+
+---
+
+## 7. Initial Account Setup
+
+After successful registration, redirect new users
+to a short personalised account setup experience.
+
+Do not immediately redirect new users into
+an anonymous or incomplete account profile.
+
+Suggested onboarding structure:
+
+### Step 1 — Make It Yours
+
+Request:
+
+- Display name
+- Unique username
+- Optional profile picture
+
+### Step 2 — What Drives You?
+
+Allow users to optionally select their main
+personal development interests.
+
+Examples:
+
+- Fitness
+- Reading
+- Numeracy
+- Focus
+- Learning
+- Discipline
+- Personal development
+
+Allow users to skip this step.
+
+### Step 3 — Your Journey Starts Here
+
+Introduce their initial daily routine.
+
+Display a simple welcome message.
+
+New users begin at:
+
+- Level 1
+- 0 XP
+- Free membership
+
+Redirect them to their Today dashboard.
+
+Keep onboarding short and visually appealing.
+
+Aim for completion within approximately one minute.
+
+Do not require users to purchase Pro during onboarding.
+
+---
+
+## 8. Username Creation
+
+Username creation must be mandatory for new accounts.
+
+Requirements:
+
+- Unique usernames
+- Case-insensitive uniqueness
+- Appropriate character validation
+- Clear availability feedback
+- Accessible error messages
+- Backend validation
+- Protection against simultaneous duplicate registration
+
+Allow users to edit usernames through Profile.
+
+Use the permanent authenticated user ID as
+the authoritative account identifier.
+
+Do not use usernames as database ownership keys.
+
+Do not expose email addresses through
+username search or social profiles.
+
+If an existing account has no username,
+request the missing profile information
+without resetting existing records.
+
+---
+
+## 9. Profile Picture Setup
+
+Allow users to upload an optional profile
+picture during initial account setup.
+
+Support:
+
+- Image selection
+- Image preview
+- Cropping or repositioning where supported
+- Image replacement
+- Skipping the upload
+
+Use a default initials-based avatar
+when no picture is provided.
+
+Validate supported image formats and file sizes.
+
+Use secure image storage.
+
+Allow users to replace or remove their picture
+later through Profile.
+
+Display profile pictures consistently within:
+
+- Profile
+- Today where appropriate
+- Circle for eligible Pro users
+- Friend requests
+- Leaderboards
+- Shared achievements where permitted
+
+---
+
+## 10. Onboarding Completion
+
+Persist onboarding completion status against
+the authenticated account.
+
+Create one application profile per user.
+
+Prevent duplicate profile creation.
+
+Returning users must not repeatedly complete
+the onboarding process.
+
+Never reset:
+
+- Existing XP
+- Existing achievements
+- Existing activities
+- Existing diary records
+- Existing reading history
+- Existing friendships
+- Existing membership status
+
+Newly registered accounts receive standard
+user permissions.
+
+Administrative access must only be assigned
+through trusted administrative controls.
+
+---
+
+# PART THREE — TODAY DASHBOARD
+
+## 11. Preserve the Existing Today Layout
+
+The current Today dashboard is approved.
+
+Do not redesign it.
+
+Retain:
+
+- Current date
+- Personalised greeting
+- Routine completion summary
+- Existing routine card
+- Existing compact activity rows
+- Existing primary continue button
+
+Default routine:
+
+1. Numeracy
+2. Still
+3. Daily priority
+4. Reflect
+5. Daily movement
+
+Allow users to customise their own routine.
+
+Do not add every available activity
+to the default Today dashboard.
+
+---
+
+## 12. Weekly Consistency Strip
+
+Introduce a discreet seven-day consistency
+indicator beneath the greeting.
+
+Display the current week from Monday to Sunday.
+
+Each day should have a compact visual indicator.
+
+Distinguish:
+
+- Completed planned routine
+- Partially completed routine
+- Current day
+- Planned rest day
+- Missed planned day
+- Future day
+
+Use muted colours and restrained visual styling.
+
+A completed day may use the primary lime accent.
+
+A planned rest day should use a neutral indicator.
+
+Do not visually punish planned rest days.
+
+Allow users to select a previous date
+to open the relevant Diary entry.
+
+Do not allow this section to become
+a second large calendar.
+
+Keep it to one compact horizontal strip.
+
+Use genuine persisted routine records.
+
+---
+
+## 13. Routine Settings Shortcut
+
+Add a small settings or adjustment icon
+within the existing daily routine card header.
+
+Selecting the icon should open
+the routine configuration interface.
+
+Allow users to:
+
+- Enable activities.
+- Disable activities.
+- Select relevant days.
+- Reorder routine activities.
+- Configure applicable durations.
+- Configure planned rest days.
+
+Support drag-and-drop reordering where accessible.
+
+Provide an accessible alternative to dragging.
+
+Do not change the overall routine card design.
+
+Preserve historical routine snapshots when
+future routine preferences are modified.
+
+---
+
+## 14. Compact Account Level Indicator
+
+Introduce a small account level indicator
+near the existing profile picture or greeting.
+
+Example:
+
+LVL 4
+
+Keep it visually understated.
+
+Selecting it should open the relevant
+Profile or Progress section.
+
+Do not introduce:
+
+- Large XP cards
+- Large level progress rings
+- Achievement widgets
+- Detailed progression charts
+
+The Today dashboard should remain focused
+on completing today's routine.
+
+---
+
+## 15. Today Dashboard Restrictions
+
+Do not add:
+
+- Premium advertising banners
+- Large subscription cards
+- Social leaderboards
+- Friend activity feeds
+- Reading library widgets
+- Large statistics panels
+- Large monthly calendars
+- Detailed performance reports
+- Multiple competing calls to action
+
+Free users should not experience constant
+pressure to purchase Pro.
+
+Preserve a clean daily experience
+for both Free and Pro members.
+
+---
+
+# PART FOUR — READING LIBRARY
+
+## 16. Dedicated Reading Section
+
+Create or refine a dedicated Reading section
+within the existing Train page.
+
+Do not introduce another primary navigation tab.
+
+The Reading section should feel like a
+small premium personal library.
+
+Organise books into:
+
+- Currently reading
+- Want to read
+- Finished
+
+Use:
+
+- Book cover imagery
+- Clean typography
+- Compact layouts
+- Subtle reading progress bars
+- Clear interactive controls
+- Designed empty states
+
+Avoid unnecessary administrative requirements.
+
+The reading library is available to
+both Free and Pro users.
+
+---
+
+## 17. Adding Books
+
+Allow users to add books to their reading list.
+
+Suggested information:
+
+- Book title
+- Author
+- Optional cover image
+- Optional ISBN
+- Optional total page count
+- Current page
+- Reading status
+- Optional start date
+- Optional completion date
+
+Book title should be the only essential
+manual input when adding a book.
+
+Allow other information to be added later.
+
+Where a reliable supported external book
+search integration is available, allow users
+to search and retrieve genuine book metadata.
+
+Always provide a manual entry alternative.
+
+Do not fabricate:
+
+- Book covers
+- Authors
+- Page counts
+- Publication information
+
+Use a designed placeholder when
+book cover imagery is unavailable.
+
+Do not introduce unnecessary paid API dependencies.
+
+---
+
+## 18. Currently Reading Interface
+
+Display the user's currently reading books
+prominently within the Reading section.
+
+Each book should display:
+
+- Book cover
+- Title
+- Author where available
+- Current page where available
+- Total pages where available
+- Reading progress indicator
+
+Example:
+
+Meditations
+
+Marcus Aurelius
+
+124 / 256 pages
+
+48% complete
+
+Only calculate percentage progress when
+the total page count is valid and known.
+
+Support users reading multiple books simultaneously.
+
+Allow users to select one featured book
+for their account profile.
+
+---
+
+## 19. Reading Session Logging
+
+Provide a fast reading logging workflow.
+
+Suggested flow:
+
+1. Select currently reading book.
+2. Enter pages read or updated current page.
+3. Optionally enter duration.
+4. Save session.
+
+Allow optional:
+
+- Quality rating
+- Energy rating
+- Personal notes
+- Key takeaway
+
+Do not require every field.
+
+Automatically suggest the user's
+currently reading book.
+
+Prevent duplicate counting of pages.
+
+Allow users to correct their current page.
+
+Ensure page corrections do not automatically
+create additional reading activity or XP.
+
+Reading sessions should appear in Diary
+and contribute to Progress statistics.
+
+Preserve the currently configured reading XP reward.
+
+Do not independently rebalance reading XP.
+
+---
+
+## 20. Reading List Management
+
+Allow users to:
+
+- Add books.
+- Edit book information.
+- Change reading status.
+- Update reading progress.
+- Mark books as finished.
+- Reopen completed books.
+- Remove books from their active list.
+- Review completed reading history.
+
+Preserve historical reading sessions unless
+the user explicitly chooses to delete them.
+
+Do not silently erase historical XP or diary records
+when a book is removed from the reading list.
+
+Update derived statistics accurately.
+
+---
+
+## 21. Reading Statistics
+
+Display relevant genuine statistics:
+
+- Books currently being read
+- Books completed
+- Total pages read
+- Reading sessions
+- Recorded reading time
+- Current book progress
+
+Basic reading statistics remain available
+to Free users.
+
+Advanced historical comparisons and
+detailed reading reports may form part of Pro.
+
+Do not create artificial reading scores.
+
+Do not imply that reading more pages
+necessarily represents better learning.
+
+---
+
+## 22. Currently Reading on Profile
+
+Introduce a compact Currently Reading section
+within the existing account or Profile page.
+
+Display:
+
+- Book cover
+- Book title
+- Author
+- Optional reading progress indicator
+
+If multiple books are being read,
+display the user's selected featured book.
+
+Include a simple link to the full reading library.
+
+Where appropriate, display a small selection
+of recently finished books.
+
+Do not overcrowd the profile.
+
+Free and Pro users should both be able
+to see their own reading information.
+
+Sharing reading information with friends
+is a Pro social feature.
+
+Keep private reading notes and takeaways private.
+
+Respect social visibility preferences.
+
+---
+
+# PART FIVE — DIARY & ACTIVITY RECORDS
+
+## 23. Simplify Your Record
+
+Review the existing "Your record" section.
+
+Activity labels may currently appear as:
+
+- Daily movement 2
+- Numeracy 1
+- Still 1
+
+Remove the numerical activity count
+from the category label.
+
+Display instead:
+
+- Daily movement
+- Numeracy
+- Still
+- Reflection
+- Reading
+- Daily priority
+
+Use the existing category colours and iconography.
+
+Do not append a number to the category name.
+
+This is a presentation change only.
+
+Preserve all underlying activity counts
+and historical records.
+
+Detailed session counts may remain available
+within appropriate expanded analytics.
+
+---
+
+## 24. Preserve the Multicoloured Diary Calendar
+
+Retain the prominent monthly Diary calendar.
+
+This is a signature MAXX visual feature.
+
+Each date should display small coloured
+dots or dashes representing completed
+activity categories.
+
+Maintain the established colour key.
+
+Suggested established palette:
+
+| Activity | Colour |
+|---|---|
+| Daily Movement | #D6EBAA |
+| Numeracy | #85B1E3 |
+| Still | #B6A1D9 |
+| Reading | #E2C18B |
+| Reflection | #D49AAB |
+| Daily priority | #77C8B4 |
+| Deep / Study | #C2A58E |
+
+Display one indicator per activity category,
+even if multiple sessions are completed.
+
+Example:
+
+Gym + Running + Numeracy + Still
+
+Should display:
+
+- Daily Movement indicator
+- Numeracy indicator
+- Still indicator
+
+Selecting the date should reveal all four
+individual activity records.
+
+Do not merge or delete underlying sessions.
+
+Multiple colours represent activity variety,
+not an objective judgement of someone's day.
+
+---
+
+## 25. Diary Calendar Interaction
+
+Preserve or improve:
+
+- Previous month navigation
+- Next month navigation
+- Return to today
+- Interactive date selection
+- Activity category filtering
+- Interactive colour key
+- Selected date activity timeline
+- Accessible category descriptions
+
+Use genuine persisted activity records.
+
+Update indicators after:
+
+- Activity creation
+- Activity editing
+- Activity deletion
+- Reflection completion
+- Daily priority completion
+
+Keep the calendar available to
+both Free and Pro users.
+
+Do not place the calendar behind a paywall.
+
+---
+
+## 26. Daily Movement Date Picker
+
+Maintain the custom MAXX-styled date picker
+within the Daily Movement logging interface.
+
+Use:
+
+- Dark green surfaces
+- Warm ivory date text
+- Muted secondary text
+- Lime selected date
+- Consistent typography
+- Subtle borders
+- Appropriate touch targets
+
+Support:
+
+- Today shortcut
+- Yesterday shortcut
+- Historical dates
+- Month navigation
+- Keyboard navigation
+
+Prevent future dates from being selected
+when logging already completed activities.
+
+Do not introduce Google Calendar
+or a generic external calendar interface.
+
+Use the same date input component
+where appropriate throughout MAXX.
+
+---
+
+# PART SIX — NUMERACY PERFORMANCE
+
+## 27. Remove Accuracy Percentages
+
+Numeracy automatically advances only
+when a correct answer is entered.
+
+Therefore, displaying a traditional
+100% accuracy percentage is misleading
+and provides little useful information.
+
+Remove accuracy percentages from:
+
+- Daily activity records
+- Diary numeracy entries
+- Numeracy session summaries
+- Numeracy results
+- Numeracy performance cards
+- Other user-facing numeracy statistics
+
+Do not replace accuracy with another
+artificial performance percentage.
+
+Preserve underlying historical data
+where necessary for compatibility.
+
+Do not display historical accuracy values
+simply because they exist in the database.
+
+---
+
+## 28. Average Answer Time
+
+Introduce average correct-answer response time
+as a primary numeracy performance metric.
+
+For each question:
+
+- Record when the question becomes available.
+- Record when the correct answer is accepted.
+- Calculate the elapsed response time.
+- Associate the timing with the correct session.
+
+Exclude time spent on paused or suspended
+sessions where applicable.
+
+Do not treat individual keystrokes
+as separate answers.
+
+Calculate:
+
+Average answer time =
+Sum of valid correct-answer response times /
+Number of correctly answered timed questions
+
+Display average answer time in seconds,
+rounded to one decimal place.
+
+Example:
+
+32 correct · 3.6s avg · Sprint
+
+If no valid response time exists,
+omit the metric or display an unavailable state.
+
+Do not fabricate historical response times.
+
+Do not assume session duration divided by
+correct answers is an accurate answer-time metric.
+
+---
+
+## 29. Numeracy Diary Presentation
+
+Replace existing presentation such as:
+
+32 correct · 100% · Sprint
+
+With:
+
+32 correct · 3.6s avg · Sprint
+
+Preserve:
+
+- Session type
+- Correct-answer count
+- Difficulty
+- Session duration
+- Applicable XP
+- Historical session records
+
+Difficulty and other details may be
+available within expanded session information.
+
+Do not overcrowd the compact diary entry.
+
+---
+
+## 30. Numeracy Performance Analytics
+
+Use meaningful metrics:
+
+- Correct answers per session
+- Average correct-answer time
+- Correct answers per minute
+- Equivalent-session personal bests
+- Historical improvement
+- Performance by mathematical operation
+- Performance by difficulty
+
+Where sufficient genuine timing data exists,
+allow deeper performance analysis by operation:
+
+- Addition
+- Subtraction
+- Multiplication
+- Division
+
+Basic performance statistics remain Free.
+
+Advanced operation-specific historical
+comparisons may be included in Pro.
+
+Do not compare different difficulties,
+durations or scoring configurations
+as equivalent sessions.
+
+Do not present numeracy performance
+as an intelligence measurement.
+
+---
+
+## 31. Preserve Existing Numeracy Mechanics
+
+Every question must contain:
+
+- Exactly two whole-number operands
+- One mathematical operator
+- A whole-number answer
+
+Supported operations:
+
+- Addition
+- Subtraction
+- Multiplication
+- Division
+
+Do not introduce:
+
+- Word problems
+- Fractions
+- Algebra
+- Percentage scenarios
+- Multi-step calculations
+- Reading comprehension
+
+Correct answers must automatically advance
+to the next question.
+
+Do not require Enter or a submit button.
+
+Preserve keyboard focus where supported.
+
+Do not record partial input as incorrect.
+
+Do not introduce blocking animations.
+
+Preserve the existing difficulty settings.
+
+---
+
+# PART SEVEN — PROGRESS
+
+## 32. Remove Annual Perspective
+
+Remove the existing Annual Perspective
+section from the Progress page.
+
+The section currently adds unnecessary
+information without sufficient user value.
+
+Remove:
+
+- Annual Perspective heading
+- Associated redundant annual visualisation
+- Unnecessary explanatory text
+- Dedicated unused interface components
+
+Do not delete underlying annual historical data.
+
+Do not remove database fields required
+by other functioning features.
+
+Do not affect monthly reviews,
+historical records or future annual exports.
+
+This is primarily a user-interface simplification.
+
+---
+
+## 33. Preserve the 18-Week Progress Graph
+
+The existing 18-week contribution-style
+Progress visualisation is approved.
+
+Preserve:
+
+- Existing 18-week timeframe
+- Existing visual identity
+- Existing general placement
+- Existing long-term consistency purpose
+
+Do not replace it with the monthly
+multicoloured Diary calendar.
+
+The two visualisations serve different purposes.
+
+Diary provides daily activity variety.
+
+Progress demonstrates longer-term consistency.
+
+Keep the 18-week graph available
+to Free and Pro users.
+
+Ensure all displayed information
+uses genuine user records.
+
+---
+
+## 34. Basic Progress Statistics
+
+Both Free and Pro users retain access to:
+
+- Current account level
+- Lifetime XP
+- Progress towards next level
+- Active days
+- Current routine streak
+- Longest routine streak
+- Basic activity counts
+- Basic recorded activity time
+- Basic numeracy performance
+- Basic reading progress
+- Milestone progress
+- Existing 18-week contribution graph
+
+Do not restrict essential personal records.
+
+Do not make the free Progress page
+deliberately frustrating.
+
+---
+
+# PART EIGHT — XP & MILESTONES
+
+## 35. Approved XP Economy
+
+Preserve the approved XP values.
+
+| Activity | XP |
+|---|---:|
+| Eligible Daily Movement session | 5 |
+| Completed Still session | 5 |
+| Completed Numeracy session | 1 |
+| Completed daily reflection | 1 |
+| Completed daily priority | 1 |
+| Newly achieved milestone | 20 |
+
+Preserve currently configured rewards
+for other existing activities.
+
+Do not independently rebalance them.
+
+Free and Pro users must earn exactly
+the same XP for equivalent activities.
+
+Do not introduce:
+
+- Pro XP multipliers
+- Purchasable XP
+- Paid progression boosts
+- Subscription XP bonuses
+- Paid milestone completion
+
+Progression must be earned.
+
+---
+
+## 36. Account Levels
+
+Maintain linear level progression.
+
+Every 200 eligible lifetime XP
+unlocks a new level.
+
+Formula:
+
+Level = floor(lifetime eligible XP / 200) + 1
+
+Examples:
+
+- 0 XP: Level 1
+- 199 XP: Level 1
+- 200 XP: Level 2
+- 400 XP: Level 3
+- 600 XP: Level 4
+- 800 XP: Level 5
+- 1800 XP: Level 10
+
+XP within current level:
+
+Lifetime eligible XP mod 200
+
+XP remaining until next level:
+
+200 - (lifetime eligible XP mod 200)
+
+Do not reintroduce quadratic or
+exponential level progression.
+
+Do not modify level thresholds
+based on membership status.
+
+---
+
+## 37. Milestone XP Rewards
+
+Every newly achieved eligible milestone
+must award exactly 20 XP.
+
+Apply this consistently across milestones
+in all supported activity categories.
+
+Examples:
+
+- Complete 30 gym sessions: +20 XP
+- Complete 50 numeracy sprints: +20 XP
+- Finish 5 books: +20 XP
+- Complete 20 Still sessions: +20 XP
+- Reach 100 active days: +20 XP
+
+Use genuine activity records to
+determine milestone eligibility.
+
+Each milestone definition may only
+award its bonus once per user.
+
+Distinct legitimate milestones may each
+award their own 20 XP bonus.
+
+If one activity completes multiple milestones,
+award each newly achieved milestone once.
+
+Do not award repeated XP for:
+
+- Viewing an achievement
+- Editing an activity
+- Repeatedly claiming a milestone
+- Reopening the application
+- Repeatedly crossing the same milestone threshold
+- Upgrading to Pro
+
+---
+
+## 38. Milestone Migration
+
+Audit the existing milestone system.
+
+Preserve historical achievements and XP transactions.
+
+Apply the 20 XP rule to newly achieved
+milestones after the update.
+
+Do not silently award duplicate rewards
+for previously achieved milestones.
+
+If existing milestones were completed
+without a bonus, provide the founder
+with an explicit migration option.
+
+Any approved backfill must:
+
+- Identify genuinely completed milestones.
+- Prevent duplicate milestone rewards.
+- Preserve historical transaction integrity.
+- Clearly document the effective award date.
+- Correctly update account levels.
+
+Do not automatically reset existing XP.
+
+---
+
+## 39. Milestone Presentation
+
+Display the 20 XP reward clearly
+within relevant achievement cards.
+
+Include:
+
+- Achievement name
+- Meaningful requirement
+- Current progress
+- Required target
+- +20 XP reward
+- Completion status
+- Completion date where applicable
+
+Use premium achievement designs.
+
+Subtle classical philosophical influences
+may be used in achievement names and icons.
+
+Avoid cartoon gaming aesthetics.
+
+When a milestone is completed,
+display restrained confirmation.
+
+Example:
+
+Milestone achieved.
+
+Discipline — 30 movement sessions.
+
++20 XP
+
+Do not introduce large achievement panels
+on Today.
+
+---
+
+## 40. XP Transaction Integrity
+
+Maintain one authoritative XP transaction ledger.
+
+Each transaction should include:
+
+- Transaction ID
+- Authenticated user ID
+- Source record ID
+- Source record type
+- Award type
+- XP amount
+- Scoring version
+- Effective activity date
+- Award timestamp
+
+Use trusted backend logic.
+
+Prevent duplicate awards through unique
+constraints or equivalent idempotent logic.
+
+Users must not directly modify:
+
+- XP balances
+- XP transactions
+- Account levels
+- Milestone rewards
+- Leaderboard totals
+
+When source activities are edited or deleted,
+correct derived statistics and applicable XP.
+
+If a milestone becomes invalid after a correction,
+reverse its bonus using the existing ledger.
+
+If legitimately restored, reconcile the
+same milestone award without duplication.
+
+Preserve auditable transaction history.
+
+Do not reward exercise intensity,
+excessive session duration or higher ratings.
+
+---
+
+# PART NINE — MAXX FREE & MAXX PRO
+
+## 41. Membership Structure
+
+Introduce two membership tiers.
+
+### MAXX Free
+
+The complete foundational personal
+development experience.
+
+### MAXX Pro
+
+The premium social, analytical and
+personalisation experience.
+
+Use the display name:
+
+maxx. pro
+
+Membership must remain separate from:
+
+- XP
+- Account levels
+- Achievements
+- User identity
+- Personal activity history
+
+Subscription payment should not create
+a competitive advantage in XP leaderboards.
+
+---
+
+## 42. MAXX Free Entitlements
+
+Free users should retain access to:
+
+- User account
+- Profile picture
+- Unique username
+- Personal account profile
+- Personalised daily routines
+- Daily Movement
+- Numeracy
+- Still
+- Deep
+- Daily priority
+- Reflection
+- Personal reading library
+- Reading session logging
+- Currently reading profile section
+- Personal Diary
+- Multicoloured Diary calendar
+- Existing 18-week Progress graph
+- Basic personal progress statistics
+- XP
+- Account levels
+- Milestones
+- Basic achievement presentation
+- Personal data export
+- Account deletion
+- Basic share-card exports
+
+Free users must be able to build
+a genuinely meaningful personal history.
+
+Do not introduce artificial activity
+logging limits.
+
+Do not lock existing private records.
+
+Do not charge users to access
+their own historical information.
+
+---
+
+## 43. MAXX Pro Entitlements
+
+Pro members receive everything in Free,
+plus the following premium functionality.
+
+### Full Social Accountability
+
+- Full Circle access
+- Friend invitations
+- Friend requests
+- Friend connections
+- Friend profile viewing
+- Friend progress comparisons
+- XP leaderboards
+- Current streak leaderboards
+- Shared achievements
+- Shared challenges
+- Friend reading discovery
+- Encouragement interactions
+
+### Advanced Personal Insights
+
+- Advanced historical comparisons
+- Detailed activity trends
+- Equivalent-session numeracy comparisons
+- Operation-specific numeracy analysis
+- Reading consistency trends
+- Movement quality and energy trends
+- Additional progress filters
+
+### Advanced Reporting
+
+- Detailed weekly performance reviews
+- Detailed monthly performance reviews
+- Extended historical reports
+- Additional reporting visualisations
+
+### Premium Sharing
+
+- Additional social export templates
+- Premium editorial layouts
+- Advanced achievement share designs
+- Enhanced monthly calendar exports
+
+### Personalisation
+
+- Additional approved profile accents
+- Additional profile presentation options
+- Additional achievement display options
+- Additional challenge templates
+
+Only advertise features that are
+genuinely implemented and functional.
+
+Do not sell access to features
+that exist only as placeholders.
+
+If some proposed Pro features are not ready,
+keep them excluded from the purchase offer
+until their implementation is verified.
+
+---
+
+## 44. Membership Principles
+
+MAXX Pro should provide additional depth,
+social functionality and personalisation.
+
+It must not make Free users feel that
+their effort is worth less.
+
+Both memberships receive:
+
+- Identical activity XP rewards
+- Identical milestone XP rewards
+- Identical level thresholds
+- Identical activity recording capabilities
+- Access to their own personal data
+
+Do not introduce:
+
+- Pay-to-win progression
+- Paid XP
+- Advertisements
+- Random paid rewards
+- Artificial daily activity limits
+- Manipulative upgrade notifications
+
+Do not restrict accessibility,
+privacy or account security features
+to paying users.
+
+---
+
+# PART TEN — LOCKED CIRCLE EXPERIENCE
+
+## 45. Circle Navigation
+
+Circle must remain visible within
+the existing main navigation for all users.
+
+Do not hide Circle from Free members.
+
+For Pro members:
+
+- Open the complete functional Circle section.
+
+For Free members:
+
+- Open a premium locked Circle preview.
+
+Do not create an additional primary
+navigation tab for Pro.
+
+Preserve the existing navigation hierarchy.
+
+---
+
+## 46. Locked Circle Preview
+
+When a Free user opens Circle,
+display a visually attractive locked preview.
+
+The preview should resemble the structure
+of the complete Circle experience.
+
+Show illustrative elements such as:
+
+- Leaderboard tabs
+- Placeholder ranking rows
+- Placeholder profile avatars
+- Example friend progress indicators
+
+Apply a tasteful blur or frosted overlay.
+
+Place a clear lock icon centrally.
+
+Include concise upgrade messaging.
+
+Suggested heading:
+
+Progress is better together.
+
+Suggested supporting text:
+
+Connect with friends, compare progress
+and work towards shared goals.
+
+Unlock the full Circle experience
+with maxx. pro.
+
+Primary action:
+
+Unlock Circle
+
+The lock icon and primary action
+must both open the Pro upgrade page.
+
+Keep the experience premium and restrained.
+
+Do not use aggressive sales messaging.
+
+---
+
+## 47. Locked Preview Privacy
+
+The locked Circle preview must use
+static illustrative placeholder data.
+
+Do not retrieve real friend data
+and simply blur it using CSS.
+
+Free users must not receive restricted
+social data through:
+
+- API responses
+- Database queries
+- Hidden interface components
+- Browser network requests
+- Cached application state
+
+Visual blurring is not access control.
+
+Enforce social entitlements at
+the backend layer.
+
+The preview must not imply that
+fictional profiles are genuine users.
+
+Do not fabricate actual friends
+or leaderboard participants.
+
+---
+
+## 48. Upgrade Entry Points
+
+Provide natural upgrade entry points.
+
+Primary locations:
+
+- Locked Circle preview
+- Profile membership section
+- Selected locked advanced insights
+- Selected premium share templates
+- Advanced performance report previews
+
+Do not introduce persistent upgrade
+banners on Today.
+
+Use small lock icons or restrained Pro
+labels where a feature is restricted.
+
+Selecting a locked feature should explain
+its benefit and open the upgrade screen.
+
+Do not repeatedly display unsolicited
+upgrade modals.
+
+---
+
+# PART ELEVEN — PRO SOCIAL FUNCTIONALITY
+
+## 49. Friend Connections
+
+Full social interaction requires
+an active MAXX Pro entitlement.
+
+Pro users should be able to:
+
+- Search discoverable usernames.
+- Send friend invitations.
+- Copy invitation links.
+- Accept eligible friend requests.
+- Decline friend requests.
+- Cancel outgoing requests.
+- Remove friends.
+- Block users.
+- Report inappropriate profiles.
+
+For new users arriving through an invitation:
+
+- Preserve the invitation through registration.
+- Allow initial account setup.
+- Explain that active Circle participation requires Pro.
+- Allow eligible friendship acceptance after upgrading.
+
+Do not automatically charge users
+when they accept an invitation.
+
+Do not automatically create friendships
+without mutual consent.
+
+Existing friendships must not be erased
+when a subscription expires.
+
+Preserve blocked-user protections
+regardless of membership status.
+
+---
+
+## 50. XP Leaderboard
+
+Preserve the separate XP leaderboard
+within Circle for Pro members.
+
+Rank participating accepted friends
+by genuine eligible XP earned during
+the selected period.
+
+Supported filters:
+
+- Last 7 days
+- Last month
+- Last 3 months
+- Last 6 months
+- Last year
+
+Default to Last 7 days.
+
+Calculate period-based totals from
+the authoritative XP transaction ledger.
+
+Include genuine milestone XP bonuses.
+
+Apply relevant corrections and reversals.
+
+Do not confuse lifetime XP
+with period-based XP.
+
+Use consistent date-range calculations.
+
+Each ranking row should display:
+
+- Rank
+- Profile picture
+- Display name
+- Current level
+- XP earned during selected period
+
+Highlight the authenticated user's row
+using a subtle existing accent colour.
+
+Handle tied rankings consistently.
+
+Do not introduce global leaderboards.
+
+---
+
+## 51. Current Streak Leaderboard
+
+Maintain a separate current streak leaderboard.
+
+Rank participating accepted friends
+by their genuine current routine streak.
+
+Display:
+
+- Rank
+- Profile picture
+- Display name
+- Current account level
+- Current streak
+
+Use the same streak calculation
+as Profile and Progress.
+
+Planned rest days must not break streaks.
+
+Rest days must not create artificial
+completed routine days.
+
+Do not introduce XP-based ranking
+within the streak leaderboard.
+
+---
+
+## 52. Friend Comparisons
+
+Allow eligible Pro users to compare
+permitted personal development statistics.
+
+Potential comparisons:
+
+- XP earned during selected period
+- Current account level
+- Current streak
+- Active days
+- Completed movement sessions
+- Completed numeracy sessions
+- Reading activity
+- Completed personal milestones
+
+Both users must have the relevant
+active social entitlement.
+
+Both users must permit the relevant
+information to be shared.
+
+Use meaningful comparable statistics.
+
+Do not create an artificial overall
+personal development score.
+
+Do not share private diary entries,
+quality ratings, energy ratings,
+session notes or private objectives.
+
+---
+
+## 53. Shared Challenges
+
+Preserve or implement shared challenges
+within Circle for eligible Pro users.
+
+Examples:
+
+- Complete 20 numeracy sprints this month.
+- Read on 14 planned days.
+- Complete 10 Still sessions.
+- Complete individually selected movement goals.
+
+Allow friends to:
+
+- Create a shared challenge.
+- Invite accepted friends.
+- Accept or decline participation.
+- Review progress.
+- Leave the challenge.
+- View completed challenges.
+
+Automatically calculate progress
+from genuine activity records.
+
+Do not require duplicate activity logging.
+
+Do not introduce additional XP bonuses
+without approved scoring rules.
+
+Avoid challenges encouraging excessive
+exercise, unsafe sauna exposure or
+unnecessary competitive intensity.
+
+Shared accountability should support
+sustainable personal development.
+
+---
+
+## 54. Social Privacy
+
+Allow users to control sharing of:
+
+- Account level
+- XP totals
+- Current streak
+- Selected achievements
+- Currently reading book
+- Reading progress
+- Recently finished books
+- Permitted activity summaries
+
+Only authorised aggregate information
+should be returned to eligible friends.
+
+Never automatically expose:
+
+- Private reflections
+- Session notes
+- Personal priorities
+- Quality ratings
+- Energy ratings
+- Private reading notes
+- Email addresses
+- Authentication credentials
+
+Preserve blocking and reporting functionality.
+
+Provide appropriate age-related safeguards
+before opening social functionality to minors.
+
+Do not introduce public social feeds,
+direct messaging or follower counts.
+
+---
+
+# PART TWELVE — PREMIUM INSIGHTS & REPORTING
+
+## 55. Advanced Personal Insights
+
+Develop a meaningful Pro Insights section
+within the existing Progress page.
+
+Use genuine database calculations.
+
+Examples:
+
+- Equivalent numeracy performance has improved
+  compared with the previous month.
+
+- Movement session quality has remained stable
+  despite changes in training frequency.
+
+- Reading consistency has increased over
+  the previous four weeks.
+
+- Average response time has improved
+  for multiplication questions.
+
+- Quiet time has become more consistent
+  across planned days.
+
+Only display insights where sufficient
+relevant data exists.
+
+Clearly identify comparison periods.
+
+Exclude missing ratings from averages.
+
+Do not claim causation from correlations.
+
+Do not introduce artificial intelligence,
+health, discipline or life-quality scores.
+
+Do not require expensive AI integrations.
+
+---
+
+## 56. Weekly & Monthly Reports
+
+Provide concise basic summaries to Free users.
+
+Provide extended reports to Pro members.
+
+Potential Pro report content:
+
+- Activity frequency comparisons
+- Recorded time comparisons
+- Reading development
+- Numeracy performance
+- Average answer time
+- Movement quality trends
+- Movement energy trends
+- Routine completion
+- Milestones achieved
+- XP progression
+- Meaningful personal bests
+
+Use premium editorial presentation.
+
+Only include genuinely relevant categories.
+
+Do not fabricate improvement statistics.
+
+Do not introduce misleading percentages
+where the previous comparison value is zero.
+
+Keep reports within Diary or Progress.
+
+Do not add large report widgets to Today.
+
+---
+
+## 57. Social Media Export Entitlements
+
+Maintain basic share-card exports
+for Free users.
+
+Free templates may include:
+
+- Basic weekly recap
+- Basic monthly calendar
+- Basic milestone export
+
+Pro members unlock additional
+premium export designs.
+
+Examples:
+
+- Advanced weekly report
+- Editorial monthly calendar
+- Reading recap
+- Detailed numeracy improvement
+- Premium achievement layout
+- Personal development overview
+
+Use:
+
+- Existing MAXX branding
+- Premium typography
+- Restrained category colours
+- Approved m. logo
+- Genuine user statistics
+
+Support genuine image exports:
+
+- 1080 x 1920
+- 1080 x 1350
+- 1080 x 1080
+
+Allow previews and downloads.
+
+Use native sharing where genuinely supported.
+
+Do not automatically publish user information.
+
+Private information must remain excluded
+unless a specific safe sharing option
+has been explicitly selected by the user.
+
+---
+
+# PART THIRTEEN — SUBSCRIPTION & PAYMENT SYSTEM
+
+## 58. Proposed Membership Pricing
+
+Introduce configurable subscription pricing.
+
+Suggested initial UK pricing:
+
+### Monthly
+
+GBP 0.99 per month.
+
+### Annual
+
+GBP 9.99 per year.
+
+Annual pricing represents approximately
+GBP 0.83 per month when billed annually.
+
+Display the actual amount charged
+and billing frequency prominently.
+
+Do not present the annual plan as
+a monthly charge.
+
+Clearly disclose recurring billing.
+
+These are proposed initial commercial values.
+
+Allow the founder to configure approved
+prices through the payment provider.
+
+Do not independently change live pricing.
+
+Do not activate live charges until
+the founder has verified pricing,
+tax treatment and payment configuration.
+
+---
+
+## 59. Pro Upgrade Page
+
+Create a dedicated premium upgrade experience.
+
+Suggested route:
+
+/upgrade
+
+Use the existing dark green MAXX aesthetic.
+
+The page should feel premium,
+simple and commercially credible.
+
+Suggested heading:
+
+maxx. pro
+
+Suggested subheading:
+
+Invest a little more in yourself.
+
+Display the actual available Pro benefits:
+
+- Full Circle access
+- Friend leaderboards
+- Friend progress comparisons
+- Shared challenges
+- Advanced insights
+- Extended reports
+- Premium sharing designs
+- Additional personalisation
+
+Only list benefits that are genuinely available.
+
+Include selectable billing options:
+
+- Monthly membership
+- Annual membership
+
+The annual option may be highlighted
+using restrained lime styling.
+
+Show the actual savings calculation.
+
+Provide a clear primary upgrade action.
+
+Include accessible links to:
+
+- Subscription terms
+- Privacy policy
+- Cancellation information
+
+Do not introduce misleading urgency,
+countdown timers or fabricated discounts.
+
+Do not introduce a free trial
+unless explicitly approved by the founder.
+
+---
+
+## 60. Payment Provider
+
+Use a secure supported payment provider
+for recurring subscription billing.
+
+Prefer a supported Stripe integration
+if available within the existing platform.
+
+For Base44:
+
+- Investigate supported payment integrations.
+- Reuse official supported payment functionality.
+- Use supported backend functions where necessary.
+- Clearly identify required manual configuration.
+
+For Codex:
+
+- Reuse an existing supported payment provider.
+- Otherwise establish an appropriate integration
+  using secure server-side payment logic.
+
+Use hosted checkout where appropriate.
+
+Do not build a custom credit card storage system.
+
+Never store:
+
+- Full card numbers
+- Card security codes
+- Raw payment credentials
+
+Do not expose secret API keys to the browser.
+
+Do not fabricate payment integration functionality.
+
+If payment infrastructure cannot be implemented
+securely on the current platform, document the
+limitation and required setup.
+
+Do not simulate a successful paid subscription.
+
+---
+
+## 61. Checkout Workflow
+
+When a Free user selects Upgrade:
+
+1. Verify the authenticated account.
+2. Verify the selected subscription product.
+3. Create or reuse the payment customer record.
+4. Create a secure checkout session.
+5. Redirect to the supported payment checkout.
+6. Process payment through the provider.
+7. Verify payment and subscription status.
+8. Update the account entitlement securely.
+9. Return the user to MAXX.
+10. Unlock eligible Pro features.
+
+Preserve the original upgrade destination.
+
+Example:
+
+If a user upgrades from Circle,
+return them to Circle after verified activation.
+
+Do not grant Pro access solely because
+the user reaches a checkout success URL.
+
+Only grant access after trusted
+payment status verification.
+
+---
+
+## 62. Payment Test Mode
+
+Implement and verify subscription billing
+using the provider's supported test mode first.
+
+Test:
+
+- Successful payment
+- Cancelled checkout
+- Failed payment
+- Duplicate checkout requests
+- Subscription activation
+- Subscription renewal
+- Subscription cancellation
+- Subscription expiry
+- Refund handling
+- Webhook delivery failures
+- Duplicate webhook events
+
+Do not charge real users during testing.
+
+Clearly distinguish test subscriptions
+from production subscriptions.
+
+Do not mix test and live payment credentials.
+
+Require explicit founder approval before
+switching to live payment processing.
+
+---
+
+## 63. Membership Database
+
+Create or refine a trusted
+SubscriptionEntitlement entity.
+
+Suggested fields:
+
+- id
+- authenticated_user_id
+- payment_customer_id
+- payment_subscription_id
+- membership_tier
+- billing_interval
+- provider_subscription_status
+- entitlement_status
+- current_period_start
+- current_period_end
+- cancel_at_period_end
+- created_at
+- updated_at
+- last_verified_at
+- environment
+
+Use stable authenticated user identifiers.
+
+Prevent duplicate active subscriptions
+for the same account where appropriate.
+
+Do not store sensitive payment credentials.
+
+Membership entitlement must be controlled
+by trusted backend logic.
+
+Users must not be able to modify
+their own subscription status directly.
+
+---
+
+## 64. Subscription Lifecycle
+
+Handle appropriate membership states.
+
+Examples:
+
+- Free
+- Active Pro
+- Cancellation scheduled
+- Payment past due
+- Expired
+- Incomplete checkout
+- Revoked
+- Test membership
+
+Map entitlement access to genuine
+payment provider status.
+
+Do not treat every provider status
+as an active subscription.
+
+Use a documented policy for payment failures
+and any permitted grace period.
+
+Ensure subscription expiry
+correctly removes premium access.
+
+Preserve all personal historical data.
+
+---
+
+## 65. Secure Webhook Processing
+
+Where supported, use verified payment
+provider webhooks to update subscription state.
+
+Handle relevant events such as:
+
+- Checkout completion
+- Successful subscription activation
+- Successful renewal
+- Failed payment
+- Subscription update
+- Subscription cancellation
+- Subscription expiry
+- Refund or entitlement revocation where applicable
+
+Verify webhook signatures.
+
+Reject unauthorised events.
+
+Prevent duplicate event processing.
+
+Handle out-of-order events safely.
+
+Reconcile current subscription state
+with the trusted payment provider
+when necessary.
+
+Do not grant premium access from
+unverified client-side requests.
+
+---
+
+## 66. Pro Entitlement Enforcement
+
+Create one central entitlement mechanism.
+
+Use it consistently across:
+
+- Circle
+- Friend search
+- Friend invitations
+- Friend requests
+- Leaderboards
+- Friend comparisons
+- Shared challenges
+- Advanced insights
+- Premium reports
+- Premium share templates
+- Pro personalisation options
+
+Enforce access at the backend.
+
+Do not rely exclusively on:
+
+- Hidden navigation
+- CSS blurring
+- Disabled buttons
+- Client-side account flags
+- Local storage
+
+Direct requests to premium-only
+endpoints must validate entitlement.
+
+Return a clear restricted-access response
+when the user is not eligible.
+
+Free users must never receive restricted
+private social information.
+
+---
+
+## 67. Membership Management
+
+Add a membership section within Profile.
+
+### Free Account
+
+Display:
+
+MAXX Free
+
+Primary action:
+
+Explore Pro
+
+### Active Pro Account
+
+Display:
+
+maxx. pro
+
+Include:
+
+- Current subscription status
+- Billing interval
+- Current price
+- Next renewal date
+- Cancellation status where applicable
+
+Provide a Manage Membership action.
+
+Use the payment provider's supported
+customer portal where appropriate.
+
+Allow users to manage:
+
+- Payment method
+- Subscription cancellation
+- Available billing plan changes
+- Billing history or invoices where supported
+
+Do not require users to contact the founder
+manually simply to cancel a subscription.
+
+Do not create a misleading cancellation workflow.
+
+---
+
+## 68. Subscription Cancellation
+
+Allow users to cancel future renewals.
+
+Where the subscription remains active
+until the end of the paid billing period,
+retain Pro access until that period expires.
+
+Clearly display the access expiry date.
+
+After entitlement expiry:
+
+- Return the account to Free.
+- Lock Circle using the existing preview.
+- Restrict premium insights and reports.
+- Restrict premium export templates.
+- Restrict other Pro-only functionality.
+
+Preserve:
+
+- Account identity
+- XP
+- Account level
+- Milestones
+- Activity history
+- Private Diary
+- Reading library
+- Existing friendships
+- Personal objectives
+- Previous downloaded exports
+- Previously generated personal records
+
+Do not delete previously earned achievements.
+
+Do not reset user progression.
+
+Do not expose expired members'
+restricted social information.
+
+If a user resubscribes, restore eligible
+previous social connections and settings,
+subject to current privacy permissions.
+
+---
+
+## 69. Account Deletion & Billing
+
+Ensure account deletion handles any
+associated recurring subscription.
+
+Clearly inform users if a subscription
+must be cancelled or will be cancelled
+as part of account deletion.
+
+Do not leave recurring billing active
+unintentionally after account deletion.
+
+Handle relevant personal record deletion
+through the supported platform.
+
+Retain only necessary legally required
+billing records where appropriate.
+
+Document applicable limitations.
+
+Do not claim legal or regulatory compliance
+without appropriate verification.
+
+---
+
+# PART FOURTEEN — ADMINISTRATION
+
+## 70. Founder Console
+
+Preserve the existing private
+founder administration console.
+
+Add appropriate subscription analytics.
+
+Display genuine statistics:
+
+- Total registered users
+- Free users
+- Active Pro subscribers
+- Monthly subscribers
+- Annual subscribers
+- New paid subscriptions
+- Scheduled cancellations
+- Expired subscriptions
+- Free-to-Pro conversion rate
+- Monthly recurring revenue
+- Annual recurring revenue
+- Subscription churn
+- Checkout completion rate
+
+Distinguish recurring revenue metrics
+from actual cash received.
+
+Calculate annual subscriptions correctly
+when displaying monthly recurring revenue.
+
+Clearly distinguish:
+
+- Test payments
+- Live payments
+- Gross revenue
+- Refunds
+- Payment processing fees
+- Taxes where available
+- Net proceeds where available
+
+Do not fabricate financial statistics.
+
+Do not include private diary contents
+in standard founder analytics.
+
+---
+
+## 71. Membership Administration
+
+Allow authorised administrators
+to review necessary subscription information.
+
+Display:
+
+- User identifier
+- Username
+- Membership tier
+- Subscription status
+- Billing interval
+- Membership start date
+- Renewal date
+- Cancellation status
+
+Use the payment provider as the
+authoritative source for billing status.
+
+If promotional or complimentary Pro access
+is introduced, require explicit founder approval.
+
+Store complimentary entitlement
+separately from paid subscription status.
+
+Record appropriate administrative audit logs.
+
+Do not count complimentary accounts
+as paying subscribers.
+
+Prevent standard users from accessing
+administrative billing functionality.
+
+---
+
+## 72. Product Analytics
+
+Measure the effectiveness of Pro
+without collecting unnecessary personal data.
+
+Track aggregate events such as:
+
+- Locked Circle viewed
+- Pro upgrade page viewed
+- Checkout initiated
+- Checkout completed
+- Subscription activated
+- Subscription cancelled
+- Premium feature used
+- Share-card export completed
+
+Calculate conversion using clearly
+defined event denominators.
+
+Do not record:
+
+- Private diary text
+- Session notes
+- Personal objectives
+- Reading notes
+- Sensitive payment information
+
+Measure whether premium features
+provide genuine user value.
+
+Do not optimise solely for
+upgrade button clicks or screen time.
+
+---
+
+# PART FIFTEEN — DATABASE & SECURITY
+
+## 73. Database Audit
+
+Audit existing entities before
+creating new infrastructure.
+
+Reuse or establish appropriate entities for:
+
+- UserProfile
+- UserPreferences
+- ActivitySession
+- NumeracySession
+- NumeracyQuestionResult
+- UserBook
+- ReadingSession
+- DailyRoutine
+- DailyRoutineSnapshot
+- Reflection
+- DailyPriority
+- XPTransaction
+- MilestoneDefinition
+- UserMilestone
+- Friendship
+- FriendRequest
+- Invitation
+- SocialPrivacyPreference
+- SharedChallenge
+- SubscriptionEntitlement
+- PaymentEvent
+- AdministrativeAuditLog
+
+Adapt entity names to the existing architecture.
+
+Avoid unnecessary duplication.
+
+Preserve historical records.
+
+Use safe migrations where required.
+
+---
+
+## 74. Account Data Security
+
+Enforce genuine authenticated record ownership.
+
+User A must not be able to access
+User B's private:
+
+- Activity history
+- Diary
+- Reflections
+- Notes
+- Quality ratings
+- Energy ratings
+- Reading information
+- Personal objectives
+- XP transactions
+- Account preferences
+- Subscription information
+
+Validate access at the backend layer.
+
+Do not resolve permission issues by
+granting unrestricted database access.
+
+Friendship and Pro membership do not
+grant access to another user's
+private underlying activity records.
+
+Return only specifically authorised
+social summaries.
+
+---
+
+## 75. Authentication & Subscription Independence
+
+Authentication establishes user identity.
+
+Subscription entitlement establishes
+premium feature access.
+
+Do not combine these responsibilities.
+
+An expired subscription must not prevent
+a user from logging into their account.
+
+Free users must still have access
+to their own personal records.
+
+Logging out must not cancel a subscription.
+
+Purchasing Pro must not create
+a duplicate account.
+
+All membership records must reference
+the correct authenticated user.
+
+---
+
+# PART SIXTEEN — QUALITY ASSURANCE
+
+## 76. Multi-Account Testing
+
+Test with independent authenticated accounts.
+
+At minimum:
+
+- Standard Free user A
+- Standard Free user B
+- Active Pro user C
+- Active Pro user D
+- Authorised administrative account
+
+Verify:
+
+- Independent simultaneous sessions.
+- Unique usernames.
+- Individual profile pictures.
+- Independent private records.
+- Independent XP balances.
+- Correct membership entitlements.
+- Correct social visibility.
+- Correct administrative restrictions.
+
+Test using separate browser profiles
+or independent devices where available.
+
+Do not claim tests have passed unless
+they were genuinely executed.
+
+---
+
+## 77. Onboarding Testing
+
+Verify:
+
+- Registration leads to initial account setup.
+- Username is required.
+- Duplicate usernames are rejected.
+- Profile pictures can be uploaded.
+- Profile pictures can be skipped.
+- Default avatars work.
+- Onboarding completion persists.
+- Returning users bypass completed onboarding.
+- Existing user records are preserved.
+- New users start with Free membership.
+
+---
+
+## 78. Numeracy Testing
+
+Verify:
+
+- Correct answers automatically advance.
+- Enter is not required.
+- Partial inputs are not counted as errors.
+- Question response times are measured correctly.
+- Average correct-answer time is calculated accurately.
+- Missing historical timing data is handled gracefully.
+- Accuracy percentages are removed.
+- Completed sessions still award exactly 1 XP.
+- Duplicate rewards are prevented.
+
+---
+
+## 79. Reading Testing
+
+Verify:
+
+- Users can add books.
+- Users can change reading status.
+- Users can log reading sessions.
+- Page progress is accurate.
+- Duplicate page counting is prevented.
+- Currently reading appears on Profile.
+- Featured book selection works.
+- Private reading notes remain private.
+- Free users retain their reading library.
+- Social reading visibility respects Pro entitlement.
+
+---
+
+## 80. XP & Milestone Testing
+
+Verify:
+
+- Daily Movement awards exactly 5 XP.
+- Still awards exactly 5 XP.
+- Numeracy awards exactly 1 XP.
+- Reflection awards exactly 1 XP.
+- Completed daily priority awards exactly 1 XP.
+- Each newly achieved milestone awards 20 XP.
+- The same milestone cannot award repeated XP.
+- Account levels increase every 200 XP.
+- Free and Pro users earn identical activity XP.
+- Upgrading does not award additional XP.
+- Cancellation does not erase earned progression.
+- Deleting invalid source records corrects XP.
+
+---
+
+## 81. Subscription Testing
+
+Using test billing infrastructure, verify:
+
+- Free users see locked Circle.
+- Locked Circle opens the upgrade page.
+- Monthly checkout works.
+- Annual checkout works.
+- Failed checkout does not grant Pro.
+- Successful verified payment activates Pro.
+- Active Pro users can access social features.
+- Direct API requests enforce Pro entitlement.
+- Subscription renewal updates correctly.
+- Cancellation can be managed.
+- Paid access persists until the correct expiry.
+- Expired subscriptions return to Free.
+- Resubscribing restores eligible access.
+- Private records survive cancellation.
+- XP and achievements survive cancellation.
+
+Test duplicate and out-of-order payment events.
+
+Do not enable live charges before
+successful testing and founder approval.
+
+---
+
+## 82. Visual Testing
+
+Verify:
+
+- Existing Today layout remains intact.
+- Weekly consistency strip is compact.
+- Routine settings shortcut works.
+- Account level indicator is understated.
+- Reading library matches MAXX design.
+- Profile reading section is uncluttered.
+- Your Record category counts are removed.
+- Annual Perspective is removed.
+- Existing 18-week graph remains.
+- Diary calendar retains multiple category colours.
+- Daily Movement date picker matches MAXX.
+- Locked Circle looks premium.
+- Pro upgrade page matches existing branding.
+- Mobile layouts remain clean.
+- No horizontal overflow occurs.
+
+---
+
+# PART SEVENTEEN — SCOPE PROTECTION
+
+## 83. Do Not Introduce
+
+Do not implement unrelated functionality.
+
+Excluded features:
+
+- Critical Thinking quizzes
+- Generic educational quizzes
+- AI coaching
+- AI chatbots
+- Language learning
+- GPS tracking
+- Full workout programming
+- Nutrition tracking
+- Calorie tracking
+- Public social feeds
+- Global leaderboards
+- Direct messaging
+- Purchasable XP
+- Paid progression multipliers
+- Randomised paid rewards
+- Advertisements
+- Large promotional Today widgets
+- Unnecessary dashboard redesigns
+
+Do not change approved activity XP values.
+
+Do not change the 200 XP level threshold.
+
+Do not remove existing private historical records.
+
+---
+
+# PART EIGHTEEN — IMPLEMENTATION ORDER
+
+## 84. Controlled Development Stages
+
+### Stage 1 — Account Reliability
+
+- Audit authentication.
+- Resolve multi-user access issues.
+- Verify data ownership.
+- Implement mandatory usernames.
+- Implement optional profile picture setup.
+- Verify onboarding persistence.
+
+### Stage 2 — Existing Experience Refinement
+
+- Remove Annual Perspective.
+- Simplify Your Record labels.
+- Remove numeracy accuracy percentages.
+- Implement average answer time.
+- Improve interaction quality.
+- Preserve the existing design.
+
+### Stage 3 — Reading & Today
+
+- Create reading library.
+- Implement reading session logging.
+- Add currently reading to Profile.
+- Introduce compact weekly consistency strip.
+- Add routine settings shortcut.
+- Add understated account level indicator.
+
+### Stage 4 — Progression
+
+- Implement 20 XP milestone bonuses.
+- Verify transaction integrity.
+- Preserve 200 XP level thresholds.
+- Preserve historical achievements.
+- Verify identical progression for both memberships.
+
+### Stage 5 — Membership Infrastructure
+
+- Establish Free and Pro entitlements.
+- Create secure subscription database.
+- Implement locked Circle preview.
+- Create Pro upgrade page.
+- Enforce premium backend permissions.
+
+### Stage 6 — Payment Integration
+
+- Configure supported payment provider.
+- Establish monthly and annual products.
+- Implement secure hosted checkout.
+- Implement verified subscription updates.
+- Implement membership management.
+- Complete test-mode billing validation.
+
+### Stage 7 — Premium Experience
+
+- Verify Pro social functionality.
+- Refine leaderboards.
+- Implement friend comparisons.
+- Implement shared challenges.
+- Introduce advanced insights.
+- Introduce premium reports.
+- Introduce additional export designs.
+
+### Stage 8 — Administration & Launch
+
+- Add genuine membership analytics.
+- Verify privacy controls.
+- Perform security testing.
+- Perform multi-account testing.
+- Perform mobile testing.
+- Perform regression testing.
+- Document remaining limitations.
+
+Complete and verify dependent stages
+before introducing additional complexity.
+
+Do not activate live billing until the founder
+has approved the product, pricing,
+payment configuration and subscription terms.
+
+---
+
+## 85. Final Implementation Report
+
+After completing the update, provide
+a clear implementation report.
+
+Include:
+
+- Existing systems discovered
+- Authentication changes
+- User database changes
+- Onboarding improvements
+- Reading library implementation
+- Profile changes
+- Today dashboard refinements
+- Diary improvements
+- Numeracy statistics changes
+- Milestone reward implementation
+- Historical migration decisions
+- Free membership functionality
+- Pro membership functionality
+- Locked Circle implementation
+- Payment provider integration
+- Subscription configuration
+- Security permissions
+- Tests actually performed
+- Tests that could not be performed
+- Required manual founder configuration
+- Outstanding limitations
+- Recommended next steps
+
+Clearly distinguish:
+
+- Implemented and tested
+- Implemented but unverified
+- Requiring external configuration
+- Proposed future functionality
+
+Do not simulate unsupported functionality.
+
+Do not claim production payment readiness
+without genuine validation.
+
+Do not claim legal compliance
+without appropriate review.
+
+---
+
+# FINAL PRODUCT DIRECTION
+
+MAXX should be the most effortless,
+visually appealing and meaningful way
+to record personal development.
+
+The Free experience establishes
+a valuable personal development habit.
+
+MAXX Pro introduces deeper understanding,
+social accountability and personalisation.
+
+Every user should be able to develop,
+progress and retain their personal history.
+
+Pro membership provides additional value.
+
+It does not purchase achievement.
+
+Preserve simplicity on the surface.
+
+Provide depth when users choose
+to explore their development.
+
+Develop the mind.
+
+Strengthen the body.
+
+Master yourself.
+
+The daily pursuit of better.
+
+Better than yesterday.
+
+maxx.
