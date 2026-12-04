@@ -1,0 +1,3044 @@
+# MAXX — V1.7
+# Complete Platform Foundations, Authentication, Security & Privacy
+
+## 1. Primary Objective
+
+Implement a complete, production-conscious account,
+authentication, database security and privacy release
+for the existing MAXX application.
+
+MAXX is a personal development platform that must
+support multiple independent users securely.
+
+This release must resolve underlying architectural
+issues rather than introduce temporary patches.
+
+Development credits are limited.
+
+Inspect existing implementations, reuse working
+functionality, resolve root causes and complete
+all related application layers within this release.
+
+Do not unnecessarily rebuild existing systems.
+
+Do not introduce unrelated functionality.
+
+Do not automatically publish changes.
+
+---
+
+# PART ONE — EXISTING APPLICATION CONTEXT
+
+## 2. Confirmed Existing Infrastructure
+
+The founder has manually reviewed the Base44 dashboard.
+
+The following 18 custom database entities are visible:
+
+- Block
+- Cheer
+- CircleCard
+- Commitment
+- DayPlan
+- FriendProgress
+- Friendship
+- Invite
+- MovementSession
+- Objective
+- Profile
+- ReadingSession
+- Reflection
+- Report
+- Session
+- Subscription
+- UserBook
+- WeekReview
+
+Inspect the actual schemas and relationships.
+
+Reuse existing entities wherever appropriate.
+
+Do not create parallel replacements for working
+entities without an architectural justification.
+
+Use Base44's native authenticated User identity.
+
+Do not create a second independent authentication
+database or custom password storage system.
+
+---
+
+## 3. Existing Profile Schema
+
+The existing Profile entity contains the following
+visible custom fields:
+
+- display_name
+- username
+- bio
+- avatar_url
+- daily_minutes
+- routine
+- onboarded
+- timezone
+- adult_confirmed
+- privacy
+- achievements
+- featured_achievements
+- numeracy_best
+- xp
+- xp_day
+- xp_today
+- level_seen
+- custom_activities
+- movement_pins
+- movement_intro
+- featured_book_id
+
+The dashboard also displays system columns:
+
+- Created
+- Last updated
+- Created by
+
+Inspect actual field definitions, underlying system
+identifiers, ownership metadata and data types.
+
+Do not assume a field's purpose solely from its name.
+
+Preserve existing legitimate values.
+
+---
+
+## 4. Existing Account Records
+
+The Profile table currently contains three records.
+
+Observed:
+
+- One profile with a display name but no username.
+- One profile with a username and profile picture.
+- Another profile with the same display name as
+  the completed profile but no username.
+
+This may indicate incomplete onboarding,
+duplicate profile creation or distinct accounts
+with identical display names.
+
+Do not assume duplicate display names establish
+duplicate ownership.
+
+Investigate actual authenticated account identifiers.
+
+Do not delete or merge these records automatically.
+
+---
+
+## 5. Existing Profile Permissions
+
+Current visible Profile permissions:
+
+Creator Only:
+
+- Create: permitted
+- Read: permitted
+- Update: permitted
+- Delete: permitted
+
+Administrator role:
+
+- Create: not explicitly granted by this rule
+- Read: permitted
+- Update: permitted
+- Delete: permitted
+
+Base44 indicates these rules use OR logic.
+
+Investigate whether:
+
+- Generic Profile queries return multiple records.
+- Administrator accounts load incorrect profiles.
+- Ordinary users have incorrectly assigned roles.
+- Creator-based ownership matches actual user identity.
+- Protected progression fields are client-editable.
+- Field-level restrictions already exist.
+- Backend functions bypass ownership restrictions.
+
+Preserve appropriate administrative access while
+preventing accidental or unauthorised data exposure.
+
+---
+
+## 6. Existing Authentication Configuration
+
+The Base44 dashboard currently shows:
+
+- Email and password authentication enabled.
+- Google authentication enabled.
+- Default Base44 Google OAuth selected.
+- Apple authentication enabled.
+- Microsoft authentication enabled.
+- Facebook authentication enabled.
+
+Custom Google OAuth requires Builder or higher
+according to the current dashboard.
+
+SSO and required MFA display plan upgrade requirements.
+
+Passkey availability has not been established.
+
+SMS account recovery availability has not been established.
+
+Do not rebuild existing supported authentication.
+
+Reuse current provider configuration.
+
+Do not require a paid plan upgrade unless genuinely
+necessary and explicitly approved by the founder.
+
+---
+
+## 7. Existing Security and Payment Status
+
+The latest dashboard security scan, dated
+4 December 2026, reports no critical or high issues.
+
+This does not establish successful account isolation.
+
+The existing application has reportedly received
+an invitation security improvement involving:
+
+- Restricted invitation token visibility.
+- Server-side invitation link resolution.
+- Limited inviter profile information.
+
+The previous implementation report explicitly stated
+that second-account field masking was not verified.
+
+Preserve the existing invitation security improvements
+and independently validate them where possible.
+
+Payments are currently in test mode.
+
+Do not switch payments to live mode.
+
+Application visibility is currently Public.
+
+If private user data is being exposed, identify
+appropriate temporary access restrictions before
+allowing further external use.
+
+---
+
+# PART TWO — PERMANENT DEVELOPMENT STANDARDS
+
+## 8. Implementation Requirements
+
+Inspect all relevant existing:
+
+- Routes
+- Components
+- Database schemas
+- Permissions
+- Authentication flows
+- Backend functions
+- Client queries
+- State management
+- Cache handling
+- Account initialisation
+- Subscription logic
+
+Identify the actual causes of existing issues.
+
+Implement complete end-to-end solutions.
+
+Each feature must include relevant:
+
+- Frontend functionality
+- Backend enforcement
+- Database persistence
+- Record ownership
+- Input validation
+- Loading states
+- Error handling
+- Empty states
+- Mobile responsiveness
+- Accessibility
+- Regression testing
+
+Do not substitute visual interfaces for working
+backend functionality.
+
+Do not create non-functional controls.
+
+Do not implement page-specific workarounds for
+problems requiring central architectural changes.
+
+---
+
+## 9. Production Protection
+
+MAXX may contain genuine user information.
+
+Before implementing database or security changes:
+
+- Identify the active environment.
+- Identify whether test or production data is active.
+- Identify shared application settings.
+- Identify available backup and recovery options.
+- Establish a safe migration strategy.
+
+Do not assume Preview isolates production data.
+
+Use synthetic test records wherever possible.
+
+If a genuinely isolated environment is unavailable,
+limit development to safe, non-destructive changes
+and report the required manual isolation steps.
+
+Never reset existing accounts or historical progress.
+
+Do not perform destructive migrations without
+explicit founder approval.
+
+Do not automatically change live app visibility,
+billing settings or authentication providers.
+
+Flag necessary emergency containment actions
+immediately if cross-account exposure is confirmed.
+
+---
+
+# PART THREE — ACCOUNT IDENTITY & DATA ISOLATION
+
+## 10. Critical Shared-Account Issue
+
+Multiple people have reportedly created separate
+MAXX accounts but seen identical account information.
+
+This is a critical launch-blocking issue.
+
+Determine whether users are seeing:
+
+- Another user's profile
+- Another user's XP
+- Another user's achievements
+- Another user's daily routine
+- Another user's activity history
+- Another user's diary
+- Another user's reading library
+- Another user's subscription
+- Shared empty default information only
+
+Distinguish actual private-data exposure from
+identical initial account defaults.
+
+Investigate:
+
+- Hardcoded user identifiers
+- Generic list queries
+- Selecting the first available Profile record
+- Missing authenticated user filters
+- Incorrect creator-based ownership
+- Shared local storage
+- Incorrect cache keys
+- Stale authenticated state
+- Account switching failures
+- Incorrect onboarding initialisation
+- Service-role backend access
+- Incorrect user roles
+- Duplicate profile creation
+- Cross-account references
+
+Resolve the actual cause.
+
+Do not conceal the issue through frontend filtering
+while leaving backend records accessible.
+
+---
+
+## 11. Authoritative User Identity
+
+Use the permanent Base44 authenticated user ID
+as the authoritative identity for each account.
+
+Do not use the following as permanent identity keys:
+
+- Display name
+- Username
+- Email address
+- Profile picture
+- Membership tier
+- Browser session ID
+- Device identifier
+
+These values may change over time.
+
+Each authenticated identity must retain ownership
+of its historical records after such changes.
+
+Where an explicit immutable owner identifier is
+necessary, introduce it using supported schema
+and security mechanisms.
+
+Do not duplicate native identity metadata
+unnecessarily.
+
+Document the authoritative ownership mechanism
+used for every private entity.
+
+---
+
+## 12. One Account, One Profile
+
+Enforce exactly one active application Profile
+per authenticated user.
+
+Implement a central profile resolution mechanism.
+
+Every application page must use this same mechanism.
+
+On authenticated application initialisation:
+
+1. Resolve the current authenticated identity.
+2. Retrieve only the corresponding owned Profile.
+3. Create a Profile only if one does not exist.
+4. Resume incomplete onboarding where applicable.
+5. Load only the authenticated user's personal data.
+
+Profile creation must be idempotent.
+
+Handle:
+
+- Repeated login
+- Multiple browser tabs
+- Multiple devices
+- Page refresh
+- Simultaneous initialisation
+- Interrupted onboarding
+- Network failure
+- Existing duplicate records
+
+Use supported uniqueness constraints or equivalent
+server-side concurrency controls.
+
+Do not rely solely on a client-side existence check.
+
+Never create a new Profile on every login.
+
+Never select Profile.list()[0] or equivalent
+without verified identity scoping.
+
+---
+
+## 13. Independent User Sessions
+
+Support simultaneous independent account sessions.
+
+Example:
+
+- Account A uses an iPhone.
+- Account B uses an Android device.
+- Account C uses a desktop computer.
+
+All accounts must operate independently.
+
+Logging out of one account must not invalidate
+another user's independent session.
+
+When the authenticated identity changes:
+
+- Clear account-specific in-memory state.
+- Clear or isolate cached private records.
+- Cancel pending requests for the previous account.
+- Prevent stale responses from populating new state.
+- Reset account-specific interface state.
+- Resolve the new user's Profile.
+- Retrieve the new user's authorised records.
+
+Account-specific cache keys must include
+the authenticated user identity.
+
+Do not use globally shared private activity data.
+
+Do not store authentication credentials
+in custom browser storage.
+
+Use supported Base44 session handling.
+
+---
+
+## 14. Private Record Ownership
+
+Audit all existing entities.
+
+For personal entities, enforce ownership using
+the authenticated account identity.
+
+Relevant entities include:
+
+- Profile
+- Session
+- MovementSession
+- ReadingSession
+- UserBook
+- Reflection
+- Objective
+- Commitment
+- DayPlan
+- WeekReview
+- Subscription
+
+Inspect Report to determine its actual purpose
+and apply appropriate permissions.
+
+Every applicable private record must have
+verifiable ownership.
+
+Users must only be able to access records
+they are authorised to access.
+
+Validate ownership on:
+
+- Create
+- Read
+- Update
+- Delete
+- Search
+- Filtering
+- Aggregation
+- Data export
+- Related-record lookup
+
+Derive ownership from authenticated context.
+
+Do not trust a user ID supplied by an
+untrusted client request.
+
+Validate ownership of referenced records.
+
+Example:
+
+A ReadingSession must not reference
+another user's UserBook.
+
+---
+
+## 15. Backend Access Control
+
+Enforce permissions in database security rules
+and trusted backend functions.
+
+Do not rely exclusively on:
+
+- Hidden buttons
+- Frontend route guards
+- Client-side filters
+- Local storage
+- Disabled interface elements
+- JavaScript account flags
+
+Unauthorised direct requests must fail.
+
+Review every privileged backend function.
+
+Where service-role or administrator-level access
+is used:
+
+- Authenticate the requester.
+- Authorise the requested operation.
+- Verify relevant record ownership.
+- Validate inputs.
+- Return only necessary authorised fields.
+
+Never expose unrestricted service-role
+functionality to standard users.
+
+Do not weaken permissions to resolve
+functional errors.
+
+---
+
+# PART FOUR — EXISTING DATA MIGRATION
+
+## 16. Ownership Audit
+
+Before changing existing Profile records,
+identify their corresponding authenticated accounts.
+
+Use trustworthy evidence such as:
+
+- Native authentication identifiers
+- Verified creator metadata
+- Existing immutable ownership references
+- Relevant historical audit records
+
+Do not assign ownership based solely on:
+
+- Display name
+- Similar usernames
+- Assumed email matches
+- Matching profile pictures
+- The founder's expectations
+
+Classify existing records as:
+
+VERIFIED OWNERSHIP
+
+POTENTIAL DUPLICATE
+
+AMBIGUOUS OWNERSHIP
+
+ORPHANED RECORD
+
+Do not silently assign ambiguous records
+to the founder or another account.
+
+---
+
+## 17. Duplicate Profile Resolution
+
+Where multiple profiles genuinely belong
+to the same authenticated identity:
+
+- Identify the canonical Profile.
+- Inspect associated records.
+- Preserve legitimate user information.
+- Preserve existing activity history.
+- Preserve achievements and personal bests.
+- Preserve genuine subscription information.
+- Identify conflicting values.
+- Produce a safe merge proposal.
+
+Do not automatically sum duplicate XP balances.
+
+Do not overwrite completed profiles with
+empty default values.
+
+Do not delete duplicate records until
+ownership and migration integrity are established.
+
+Require founder approval for ambiguous or
+destructive merging operations.
+
+---
+
+## 18. Quarantine Ambiguous Records
+
+Where ownership cannot be established:
+
+- Prevent ordinary users from accessing the record.
+- Preserve the original record securely.
+- Restrict access to authorised recovery processes.
+- Document why ownership is ambiguous.
+- Record the original identifier.
+- Provide a controlled resolution mechanism.
+
+Do not expose quarantined records in:
+
+- Today
+- Diary
+- Progress
+- Profile
+- Circle
+- Leaderboards
+- Data exports belonging to unrelated accounts
+
+Quarantine must not become a permanent excuse
+for retaining unnecessary personal information.
+
+Establish an appropriate retention and
+resolution policy for founder approval.
+
+---
+
+## 19. Migration Safety
+
+Prefer backwards-compatible schema changes.
+
+Preserve:
+
+- Existing record IDs
+- Verified account associations
+- Legitimate activity timestamps
+- Historical XP
+- Existing achievements
+- Reading history
+- Personal preferences
+- Existing friendships
+- Existing subscription references
+
+Make migration operations idempotent.
+
+Record migration versions.
+
+Produce before-and-after record counts
+without exposing unnecessary private content.
+
+Do not repeat historical rewards during migration.
+
+Do not automatically backfill milestone rewards.
+
+Provide a rollback plan.
+
+Distinguish code rollback from database recovery.
+
+---
+
+# PART FIVE — AUTHENTICATION
+
+## 20. Supported Login Methods
+
+Prioritise the approved authentication methods:
+
+- Email and password
+- Google
+- Apple
+- Supported passkeys
+
+Reuse Base44's existing authentication provider.
+
+Apple authentication is already enabled
+in the current dashboard.
+
+Ensure the login and registration interfaces
+correctly expose supported Apple authentication.
+
+Ensure Google authentication uses the existing
+default Base44 OAuth unless otherwise approved.
+
+Microsoft and Facebook are currently enabled.
+
+Audit whether existing users depend on them.
+
+Do not disable existing authentication methods
+in a way that locks out existing users.
+
+The preferred primary interface should emphasise:
+
+- Continue with Apple
+- Continue with Google
+- Email authentication
+
+Additional existing methods may remain available
+where necessary for account continuity.
+
+Do not introduce unsupported authentication buttons.
+
+---
+
+## 21. Login Interface
+
+Maintain the MAXX brand identity.
+
+Suggested interface:
+
+maxx.
+
+Welcome back.
+
+Continue with Apple
+
+Continue with Google
+
+or
+
+Email address
+
+Password
+
+Log in
+
+Forgot your password?
+
+New to MAXX? Create an account.
+
+Where genuinely supported, provide an appropriate
+passwordless or passkey sign-in option.
+
+Support password managers and browser autofill.
+
+Include password visibility controls where appropriate.
+
+Use accessible labels and meaningful error messages.
+
+Prevent repeated accidental login submissions.
+
+Do not reveal whether unrelated email addresses
+are registered unnecessarily.
+
+---
+
+## 22. Email Verification
+
+Require verified email for full account activation.
+
+Use trusted authentication provider verification.
+
+Do not implement verification using
+client-editable boolean values.
+
+Support existing provider-issued verified identity
+assertions where appropriate.
+
+For email/password registrations:
+
+- Initiate supported verification.
+- Explain the verification requirement.
+- Provide supported resend functionality.
+- Handle expired verification links or codes.
+- Prevent excessive resend requests.
+- Resume onboarding after successful verification.
+
+Unverified users must not access sensitive
+personal or social functionality.
+
+Avoid redirect loops.
+
+Preserve legitimate incomplete onboarding state.
+
+---
+
+## 23. Apple Authentication
+
+Integrate existing native Apple sign-in
+with MAXX's account lifecycle.
+
+Handle:
+
+- New Apple account registration
+- Returning Apple users
+- Apple private relay email addresses
+- Missing name information
+- Cancelled authentication
+- Authentication failure
+- Onboarding completion
+- Existing linked identities where supported
+
+Do not require Apple users to disclose
+their underlying personal email address
+if an appropriate verified relay address is used.
+
+Do not identify users solely by email address.
+
+Do not create a new Profile every time
+Apple authentication is used.
+
+Use supported provider identity references.
+
+---
+
+## 24. Google Authentication
+
+Preserve the current supported Google OAuth setup.
+
+Handle:
+
+- New Google registrations
+- Returning Google users
+- Cancelled authentication
+- Authentication failure
+- Provider email verification
+- Missing Profile information
+- Incomplete onboarding
+
+Do not unnecessarily introduce custom OAuth
+configuration requiring a paid plan.
+
+---
+
+## 25. Account Linking
+
+Where Base44 securely supports account linking,
+allow authenticated users to connect additional
+approved sign-in methods.
+
+Example:
+
+An existing Google user connects Apple
+without losing their MAXX history.
+
+Account linking must require:
+
+- An existing authenticated session
+- Appropriate reauthentication
+- Proof of control of the new provider identity
+- Secure provider-supported linking
+
+Do not automatically merge accounts solely
+because email addresses or display names match.
+
+Handle Apple relay email differences.
+
+Prevent linking an identity already associated
+with another account without a secure,
+explicit account resolution process.
+
+If provider-supported linking is unavailable:
+
+- Do not simulate linking.
+- Preserve separate verified identities.
+- Explain the limitation.
+- Provide supported account recovery guidance.
+
+Do not create insecure custom identity merging.
+
+---
+
+## 26. Password Recovery
+
+Use Base44's supported password recovery system.
+
+Provide a clear Forgot your password action.
+
+Handle:
+
+- Recovery request submission
+- Verified recovery email
+- Expired recovery link
+- Invalid recovery link
+- Successful password reset
+- Returning to login
+
+Use generic recovery responses where necessary
+to prevent account enumeration.
+
+Apply supported rate limiting.
+
+Never expose passwords to administrators.
+
+Never store plaintext passwords.
+
+Do not use date of birth as proof
+of account ownership.
+
+---
+
+## 27. Optional Phone Recovery
+
+The founder has approved optional phone numbers
+for additional account recovery.
+
+Implement this only if a secure supported
+verification and recovery mechanism exists.
+
+Where supported:
+
+- Allow users to add a recovery phone.
+- Verify control using the supported provider.
+- Display a masked phone number.
+- Allow secure replacement or removal.
+- Require appropriate reauthentication.
+- Prevent excessive verification requests.
+- Handle expired verification codes.
+
+Do not mark an unverified phone number
+as a recovery method.
+
+Do not use a phone number as the authoritative
+MAXX account identifier.
+
+Do not collect phone numbers if they cannot
+provide a genuine supported recovery benefit.
+
+If SMS recovery requires an additional paid
+service or plan upgrade, report the exact blocker.
+
+Do not activate paid services without approval.
+
+---
+
+## 28. Passkeys
+
+Investigate actual supported passkey functionality.
+
+Where securely supported, allow users to:
+
+- Register a passkey.
+- Authenticate using the passkey.
+- Review registered passkeys.
+- Remove a passkey.
+- Recover through another verified method.
+
+Use established provider-supported
+WebAuthn or passkey capabilities.
+
+Do not implement custom biometric storage.
+
+MAXX must never collect fingerprint
+or facial recognition data itself.
+
+Do not describe device biometrics as
+data stored by MAXX.
+
+If passkeys are unavailable on the current
+platform or plan, omit the non-functional
+interface and report the limitation.
+
+Do not introduce a security workaround.
+
+---
+
+# PART SIX — AGE ELIGIBILITY & SAFEGUARDING
+
+## 29. Approved Age Policy
+
+The founder has approved:
+
+Minimum account age: 13 years.
+
+Date of birth: required.
+
+Implement age-appropriate account handling.
+
+Do not treat all users aged 13 or above
+as adults.
+
+Distinguish:
+
+- Under 13
+- Ages 13–17
+- Ages 18 and above
+- Age not yet established
+
+Apply age eligibility consistently across
+all authentication methods.
+
+Do not allow Apple or Google registration
+to bypass age eligibility checks.
+
+Public launch for users aged 13–17 remains
+subject to appropriate safeguarding,
+privacy and legal review.
+
+---
+
+## 30. Date of Birth Collection
+
+Collect a full date of birth through
+an accessible date-entry interface.
+
+Use a clear date format.
+
+Example:
+
+DD / MM / YYYY
+
+Validate:
+
+- Real calendar dates
+- Leap years
+- Future dates
+- Incomplete dates
+- Implausible values
+- Minimum age eligibility
+
+Calculate age using calendar dates,
+not a fixed number of days per year.
+
+Handle birthdays correctly.
+
+Store the date of birth securely.
+
+Do not expose it through:
+
+- Social profiles
+- Friend search
+- Leaderboards
+- CircleCard
+- FriendProgress
+- Public API responses
+- Product analytics
+- Share-card exports
+
+Do not use date of birth as a recovery credential.
+
+Document why retaining the full date is necessary.
+
+If that necessity cannot be established during
+privacy review, propose a less intrusive approach
+for founder approval.
+
+---
+
+## 31. Existing Age Confirmation Migration
+
+The current Profile entity contains:
+
+adult_confirmed
+
+Do not simply reinterpret this value
+as verified date of birth.
+
+Do not fabricate dates of birth.
+
+For existing accounts:
+
+- Preserve historical activity.
+- Request missing age information.
+- Establish appropriate eligibility.
+- Preserve existing verified account identity.
+
+Retain backwards compatibility until
+the migration is safely completed.
+
+Do not automatically assume an account
+with missing age information is an adult.
+
+Restrict higher-risk features until
+appropriate age eligibility is established.
+
+---
+
+## 32. Under-13 Registration
+
+Prevent users who indicate an age below 13
+from completing account activation.
+
+Explain eligibility in clear,
+age-appropriate language.
+
+Do not encourage users to enter
+a different date of birth.
+
+Avoid unnecessarily retaining information
+from unsuccessful underage registration attempts.
+
+Where authentication creates an account before
+age collection, use the supported platform
+to restrict and appropriately resolve
+the incomplete account.
+
+Document platform limitations.
+
+Do not allow access to personal development
+or social features through an incomplete
+underage account.
+
+---
+
+## 33. Under-18 Safeguards
+
+For users aged 13–17, implement conservative
+privacy and safety defaults.
+
+Initial proposed restrictions:
+
+- Private profile by default.
+- Username discovery disabled.
+- No public profile access.
+- No friend search or unsolicited contact.
+- No Circle participation until approved.
+- No friend comparison or leaderboard exposure.
+- Optional product analytics disabled initially.
+- No direct paid subscription checkout initially.
+- No targeted advertising.
+- No public location information.
+
+Allow access to appropriate core personal
+development functionality once the founder
+has approved the under-18 launch.
+
+Apply these restrictions through backend
+authorisation, not just hidden controls.
+
+Do not allow complimentary Pro entitlement
+to bypass age restrictions.
+
+Do not introduce weight-loss competitions,
+unsafe exercise targets or pressure-based
+engagement mechanisms.
+
+Apply appropriate restrictions to all users
+whose age has not been established.
+
+Document the proposed restrictions for
+founder approval before opening minor accounts.
+
+---
+
+## 34. Age Assurance and Launch Readiness
+
+A self-entered date of birth is not
+independently verified age assurance.
+
+Do not describe it as verified age.
+
+Provide a foundation for risk-appropriate
+age assurance if required.
+
+Do not collect identity documents or introduce
+third-party age verification without approval.
+
+Prepare a founder review checklist covering:
+
+- UK Children's Code applicability
+- Age assurance requirements
+- Data protection impact assessment
+- Age-appropriate privacy information
+- Safeguarding and moderation
+- Relevant online safety obligations
+- Subscription eligibility
+- Data minimisation
+- Children's data retention
+
+Do not claim legal compliance solely
+because technical safeguards exist.
+
+Keep under-18 account activation restricted
+until required launch reviews are completed.
+
+---
+
+# PART SEVEN — ACCOUNT ONBOARDING
+
+## 35. Unified Onboarding
+
+Create one consistent onboarding lifecycle
+for all supported authentication methods.
+
+Suggested stages:
+
+1. Authentication
+2. Email verification where required
+3. Age eligibility
+4. Personal identity
+5. Privacy and terms
+6. Initial preferences
+7. Today dashboard
+
+Keep the experience concise.
+
+Do not repeat completed stages unnecessarily.
+
+Persist legitimate onboarding progress.
+
+Allow interrupted onboarding to resume.
+
+Do not initialise a second Profile when
+onboarding is resumed.
+
+---
+
+## 36. Mandatory Personal Identity
+
+Require:
+
+- Display name
+- Unique username
+
+Allow:
+
+- Optional profile picture
+- Optional personal development interests
+
+Do not require:
+
+- Biography
+- Phone number
+- Location
+- Legal name
+- Unnecessary personal information
+
+Existing users with incomplete profiles
+should complete only the missing requirements.
+
+Do not reset existing progress.
+
+---
+
+## 37. Username Rules
+
+Usernames must be unique across
+eligible MAXX accounts.
+
+Implement:
+
+- Case-insensitive uniqueness
+- Normalisation
+- Leading and trailing whitespace removal
+- Clear length requirements
+- Appropriate character validation
+- Reserved system username protection
+- Backend availability checks
+- Duplicate creation prevention
+
+Use a supported atomic uniqueness mechanism
+or equivalent trusted concurrency control.
+
+Do not rely exclusively on frontend checks.
+
+Handle two users requesting the same
+username simultaneously.
+
+Allow supported username changes.
+
+Do not change record ownership when
+a username changes.
+
+Preserve friendships through stable
+account identifiers.
+
+Username availability checks must not expose
+private account information.
+
+---
+
+## 38. Profile Picture
+
+Provide optional profile image setup.
+
+Support:
+
+- Upload
+- Preview
+- Replacement
+- Removal
+- Skipping
+
+Use a default initials-based avatar.
+
+Validate image types and file sizes.
+
+Use supported secure storage.
+
+Remove unnecessary image metadata where supported.
+
+Review whether stored image URLs are
+publicly accessible.
+
+Private profile images must respect
+the approved visibility model.
+
+Do not publish profile images automatically
+through public social records.
+
+---
+
+## 39. Onboarding Completion
+
+An account is fully onboarded only when
+all applicable required stages are complete.
+
+Do not trust the existing onboarded field
+as the only authority for eligibility.
+
+Validate relevant requirements through
+trusted application logic.
+
+For new accounts, initialise:
+
+- Free membership
+- Level 1
+- Zero XP
+- Empty activity history
+- Empty reading library
+- Default private visibility
+- Appropriate routine preferences
+
+Do not reset existing accounts to these defaults.
+
+Persist completed onboarding status.
+
+Returning eligible users should reach
+their own Today dashboard directly.
+
+---
+
+# PART EIGHT — PRIVACY & USER PERMISSIONS
+
+## 40. Privacy by Default
+
+All MAXX accounts must begin private.
+
+New accounts must not automatically expose:
+
+- Profile information
+- Reading history
+- Activity history
+- XP
+- Achievements
+- Streaks
+- Personal objectives
+- Account contact information
+
+Eligible adult users may choose to make
+their username discoverable.
+
+Discoverability is not permission to access
+private activity records.
+
+Use separate privacy preferences
+for relevant social information.
+
+Do not introduce public profile browsing
+as part of this release.
+
+---
+
+## 41. Essential Data Processing
+
+Distinguish information necessary to provide
+MAXX from optional product improvement analytics.
+
+Essential service processing may include
+appropriately justified use of:
+
+- Account identity
+- Authentication
+- Profile preferences
+- Activity records
+- Personal development statistics
+- Reading progress
+- XP and achievements
+- Subscription entitlements
+- Security and fraud prevention
+
+Do not describe all essential processing
+as optional user consent.
+
+Document the proposed lawful basis for
+each processing purpose for founder review.
+
+Assess whether fitness information,
+reflections or other records could contain
+special-category personal data.
+
+Identify any additional processing conditions
+that may be required.
+
+Do not assume acceptance of terms
+authorises every form of data use.
+
+---
+
+## 42. Registration Privacy Information
+
+Introduce a concise privacy explanation
+during onboarding.
+
+Suggested heading:
+
+Your progress. Your data.
+
+Suggested explanation:
+
+MAXX stores your account information and
+activity history to help you track your
+personal development and understand your progress.
+
+Your private reflections and activity notes
+are not automatically shared with other users.
+
+You can manage your privacy preferences
+and personal data through account settings.
+
+Provide accessible links to:
+
+- Terms of Service
+- Privacy Notice
+- Relevant community rules
+
+Separate:
+
+- Acceptance of applicable terms
+- Acknowledgement of privacy information
+- Optional analytics consent
+
+Do not bundle optional analytics with
+mandatory account requirements.
+
+Do not prevent users from accessing
+core functionality because they decline
+optional product analytics.
+
+---
+
+## 43. Privacy Documentation
+
+Create or update the existing legal
+information pages.
+
+Include placeholders requiring founder
+confirmation where information is unknown.
+
+Identify required information including:
+
+- Identity of the data controller
+- Contact information
+- Categories of personal data
+- Processing purposes
+- Applicable lawful bases
+- Relevant service providers
+- International data transfers
+- Retention periods
+- Account security
+- Children's privacy
+- Applicable user rights
+- Account deletion
+- Complaints and privacy enquiries
+- Optional analytics
+
+Do not fabricate company details,
+legal addresses or compliance certifications.
+
+Provide a legal review checklist.
+
+Do not present AI-generated wording as
+independently reviewed legal documentation.
+
+---
+
+## 44. Optional Product Analytics
+
+The founder has approved optional opt-in
+product improvement analytics.
+
+Default analytics preference: disabled.
+
+Only eligible users who actively opt in
+should participate in optional analytics.
+
+Initially restrict optional analytics
+for under-18 accounts.
+
+Suggested permitted analytics:
+
+- Feature usage
+- Activity category adoption
+- General logging completion
+- Onboarding completion
+- Interface abandonment
+- Application performance
+- Relevant error frequency
+- User retention
+- Upgrade page interactions
+
+Do not collect private content for
+general product improvement analytics.
+
+Excluded:
+
+- Reflection text
+- Diary notes
+- Reading notes
+- Personal objectives
+- User biographies
+- Full dates of birth
+- Phone numbers
+- Authentication credentials
+- Payment credentials
+- Detailed personal activity content
+
+Collect the minimum necessary information.
+
+Prefer aggregated information.
+
+Do not describe pseudonymous user-level
+records as anonymous.
+
+---
+
+## 45. Consent Management
+
+Provide a clear optional analytics setting.
+
+Suggested wording:
+
+Help improve MAXX by sharing limited
+usage analytics. This is optional and
+does not include your private notes
+or reflections.
+
+Use an affirmative opt-in.
+
+Do not preselect consent.
+
+Record appropriate consent information:
+
+- Account identifier
+- Processing purpose
+- Consent status
+- Timestamp
+- Relevant notice version
+- Withdrawal timestamp where applicable
+
+Allow users to withdraw consent through
+Privacy & Data settings.
+
+Withdrawal must stop applicable future
+optional analytics processing.
+
+Explain appropriate handling of previously
+collected information.
+
+Do not continue collecting optional analytics
+after withdrawal through hidden event tracking.
+
+---
+
+## 46. Operational Metrics
+
+Distinguish optional product analytics
+from necessary operational processing.
+
+Appropriately justified operational metrics
+may include:
+
+- Authentication failures
+- System errors
+- Security incidents
+- Subscription status
+- Essential service availability
+
+Minimise retention and access.
+
+Do not use operational logging as a
+workaround for rejected optional analytics.
+
+Review built-in platform analytics and
+tracking capabilities.
+
+Identify whether consent controls are
+technically available.
+
+Do not claim all tracking is disabled
+if Base44 continues unavoidable
+platform-level processing.
+
+Document actual limitations.
+
+---
+
+# PART NINE — ACCOUNT SETTINGS
+
+## 47. Settings Architecture
+
+Integrate settings into the existing
+Profile or account experience.
+
+Do not introduce a new primary navigation tab.
+
+Organise settings into four sections:
+
+1. Personal information
+2. Security & login
+3. Privacy & data
+4. Membership
+
+Use consistent MAXX components.
+
+Keep the main Profile page uncluttered.
+
+Every visible control must perform
+its advertised action.
+
+---
+
+## 48. Personal Information
+
+Allow users to manage:
+
+- Display name
+- Username
+- Profile picture
+- Biography
+- Timezone
+- Appropriate account preferences
+
+Display verified email information appropriately.
+
+Email changes must use supported secure
+verification and recovery mechanisms.
+
+Date of birth corrections must follow
+a controlled process.
+
+Do not allow unrestricted changes designed
+to bypass age-related restrictions.
+
+Never expose full personal information
+to other users through Profile settings.
+
+---
+
+## 49. Security & Login
+
+Where supported, provide:
+
+- Verified email status
+- Password change or recovery
+- Connected authentication methods
+- Optional recovery phone
+- Passkey management
+- Session management
+- Sign-out controls
+
+Require appropriate reauthentication
+for sensitive account changes.
+
+Do not display fake connected devices.
+
+Do not simulate active-session management
+if the authentication provider cannot support it.
+
+Use masked recovery details.
+
+Do not store passwords or authentication
+secrets in the Profile entity.
+
+---
+
+## 50. Privacy & Data
+
+Provide controls for:
+
+- Profile visibility
+- Username discoverability
+- Permitted social sharing
+- Optional product analytics
+- Privacy Notice
+- Terms of Service
+- Personal data export
+- Account deletion
+- Privacy enquiries
+
+Apply age restrictions consistently.
+
+Persist preferences across devices.
+
+New preferences should affect all
+relevant interfaces and backend responses.
+
+Do not rely on frontend visibility alone.
+
+---
+
+# PART TEN — PROGRESSION SECURITY
+
+## 51. Protect Existing XP
+
+The current Profile entity contains:
+
+- xp
+- xp_day
+- xp_today
+- achievements
+- featured_achievements
+- numeracy_best
+- level_seen
+
+Audit current update permissions.
+
+Distinguish user-editable preferences
+from server-controlled values.
+
+Users must not directly manipulate:
+
+- XP balances
+- Earned achievements
+- Milestone completion
+- Account levels
+- Personal bests
+- Leaderboard values
+
+Where field-level restrictions are supported,
+apply appropriate restrictions.
+
+Where secure field-level restrictions
+are insufficient, separate sensitive
+server-controlled progression data into
+a suitably protected structure.
+
+Do not duplicate progression systems.
+
+Reuse an existing trusted XP ledger
+if one is already implemented.
+
+Introduce a minimal authoritative ledger
+if necessary to prevent insecure or
+duplicate reward handling.
+
+---
+
+## 52. Approved XP Rules
+
+Preserve approved scoring:
+
+- Daily Movement: 5 XP per eligible session
+- Completed Still: 5 XP
+- Completed Numeracy: 1 XP
+- Daily reflection: 1 XP
+- Completed daily priority: 1 XP
+- Newly achieved milestone: 20 XP
+
+Preserve existing approved rewards
+for other activities.
+
+Every 200 eligible lifetime XP unlocks
+a new account level.
+
+Level = floor(lifetime XP / 200) + 1
+
+Free, Pro and complimentary Pro users
+earn identical XP.
+
+Do not independently modify scoring.
+
+Do not introduce subscription XP bonuses.
+
+Do not introduce new milestone definitions
+during this release.
+
+---
+
+## 53. XP Integrity
+
+Where applicable, ensure each reward
+has a verifiable source record.
+
+Prevent duplicate rewards caused by:
+
+- Multiple save attempts
+- Page refresh
+- Simultaneous requests
+- Activity editing
+- Repeated milestone claims
+- Onboarding migration
+- Subscription changes
+
+Preserve legitimate historical XP.
+
+Where historical XP cannot be reconstructed
+reliably, retain a documented migrated balance
+rather than fabricating historical transactions.
+
+Any migration adjustment must have
+verified ownership and an auditable reason.
+
+Do not silently reset or inflate
+account progression.
+
+---
+
+## 54. Protected Personal Bests
+
+Personal bests should derive from
+genuine completed numeracy records
+and other approved performance records.
+
+Prevent direct client modification
+of verified performance statistics.
+
+Preserve existing comparison rules.
+
+Do not compare incompatible difficulty,
+duration or scoring configurations.
+
+Do not introduce new numeracy statistics
+or redesign the numeracy interface
+during this release.
+
+---
+
+# PART ELEVEN — MEMBERSHIP & ENTITLEMENTS
+
+## 55. Existing Subscription Entity
+
+Reuse the existing Subscription entity
+where appropriate.
+
+Inspect:
+
+- Authenticated account ownership
+- Payment customer references
+- Subscription identifiers
+- Billing status
+- Entitlement status
+- Expiry dates
+- Test-mode records
+- Cancellation handling
+- User update permissions
+
+Do not create a parallel subscription system
+without a justified requirement.
+
+Do not grant Pro based on a client-editable
+Profile field.
+
+---
+
+## 56. Membership Independence
+
+Maintain separate responsibilities:
+
+Authentication establishes identity.
+
+Subscription entitlement establishes
+premium feature access.
+
+Age eligibility establishes which
+features may safely be accessed.
+
+An account may have:
+
+- Free membership
+- Active paid Pro
+- Complimentary beta Pro
+- Expired Pro
+
+A membership change must not create
+a new Profile or alter record ownership.
+
+An expired subscription must not
+prevent access to personal Free features.
+
+---
+
+## 57. Protected Pro Entitlements
+
+Use central trusted entitlement evaluation.
+
+Validate entitlement for:
+
+- Circle
+- Friend search
+- Friend invitations
+- Friend acceptance
+- Friend progress comparisons
+- Leaderboards
+- Shared challenges
+- Premium reports
+- Premium export templates
+- Premium personalisation
+
+Also validate:
+
+- Age eligibility
+- Privacy preferences
+- Accepted friendship where applicable
+- Blocking status
+- Relevant record ownership
+
+Pro access alone does not grant
+unrestricted social data access.
+
+Users must not directly modify
+their own membership entitlement.
+
+---
+
+## 58. Complimentary Beta Pro Access
+
+The founder has approved administrator-granted
+temporary Pro access for beta participants.
+
+Implement secure complimentary entitlements.
+
+Allow authorised administrators to:
+
+- Select an eligible account.
+- Grant temporary Pro.
+- Set an explicit expiry date.
+- Record a reason.
+- Review active complimentary entitlements.
+- Revoke complimentary access.
+
+Keep complimentary access separate
+from paid subscription revenue.
+
+Do not request payment details.
+
+Do not automatically convert complimentary
+access into a paid subscription.
+
+Do not award XP for receiving beta access.
+
+When complimentary access expires:
+
+- Return the account to Free unless another
+  valid entitlement exists.
+- Preserve personal records.
+- Preserve XP and achievements.
+- Preserve eligible friendships.
+- Restrict Pro-only functionality.
+
+Do not accidentally cancel an independently
+active paid subscription when beta access ends.
+
+Do not bypass age-related restrictions.
+
+---
+
+## 59. Payment Protection
+
+The existing Base44 payment configuration
+is in test mode.
+
+Preserve test mode.
+
+Do not switch to live payments.
+
+Do not modify existing live price definitions.
+
+Do not charge real users.
+
+Preserve existing supported checkout architecture.
+
+Verify that subscription ownership corresponds
+to the correct authenticated account.
+
+Only trusted payment status may activate
+paid membership.
+
+Do not grant paid Pro merely because
+a checkout success page is reached.
+
+Prevent users from modifying subscription
+status through direct client requests.
+
+Report any payment integration limitations
+without introducing unrelated billing changes.
+
+---
+
+## 60. Locked Circle
+
+Preserve the existing Free and Pro structure.
+
+Free eligible adult users should see
+the existing locked Circle preview.
+
+Use illustrative placeholder content.
+
+Do not fetch real restricted social records
+and conceal them with blur.
+
+Maintain the existing upgrade entry point.
+
+Users restricted by age should receive
+appropriate availability information rather
+than an invitation to purchase unavailable
+social functionality.
+
+Do not use manipulative upgrade messaging.
+
+---
+
+# PART TWELVE — SOCIAL SECURITY
+
+## 61. Existing Social Entities
+
+Audit:
+
+- Block
+- Cheer
+- CircleCard
+- FriendProgress
+- Friendship
+- Invite
+- Report where applicable
+
+Determine which entities are:
+
+- Private
+- Participant-restricted
+- Discoverable with permission
+- Administrator-restricted
+- Server-generated summaries
+
+Apply appropriate entity-specific permissions.
+
+Do not apply identical ownership rules
+indiscriminately to every social entity.
+
+Friendship and blocking relationships
+involve more than one account.
+
+Validate participant access appropriately.
+
+---
+
+## 62. CircleCard & FriendProgress
+
+These entities may contain information
+intended for social display.
+
+Inspect their actual schema and purpose.
+
+Return only authorised aggregate information.
+
+Do not expose:
+
+- Date of birth
+- Email address
+- Phone number
+- Private diary entries
+- Session notes
+- Private reading notes
+- Authentication identifiers unnecessarily
+- Subscription payment details
+
+Evaluate current visibility and entitlement
+before returning social summaries.
+
+Do not rely on previously generated summaries
+if the user's privacy settings have changed.
+
+Ensure blocking, age restrictions and
+membership changes invalidate access.
+
+---
+
+## 63. Invitation Security
+
+Preserve existing invitation-token protections.
+
+Verify:
+
+- Token generation
+- Token secrecy
+- Token expiration where applicable
+- Server-side token resolution
+- Revocation
+- Duplicate acceptance prevention
+- Account eligibility
+- Blocking restrictions
+- Appropriate inviter information
+
+Do not expose invitation tokens through
+broadly readable database responses.
+
+Return only necessary authorised inviter data.
+
+Do not allow invitations to bypass:
+
+- Age restrictions
+- Account verification
+- Membership requirements
+- Mutual consent
+- Blocking
+
+Test with independent accounts.
+
+Do not rely exclusively on single-user Preview.
+
+---
+
+## 64. Friend Discovery
+
+Eligible adult users may opt into
+username discovery.
+
+Private accounts must not appear
+in general friend search unless permitted.
+
+Use limited search results.
+
+Do not support unrestricted enumeration
+of registered users.
+
+Do not expose email addresses or phone numbers
+through friend search.
+
+Use stable authenticated identifiers
+for relationship records.
+
+Do not create friendships without
+appropriate mutual consent.
+
+---
+
+## 65. Blocking & Reporting
+
+Preserve existing Block and Report systems.
+
+Ensure blocked accounts cannot:
+
+- Send applicable friend requests
+- Repeatedly invite one another
+- Retrieve restricted social information
+- Send encouragement interactions
+
+Allow users to block or report accounts
+regardless of paid membership.
+
+Do not require Pro for safety controls.
+
+Do not introduce direct messaging,
+public feeds or global leaderboards.
+
+---
+
+# PART THIRTEEN — DATA EXPORT & DELETION
+
+## 66. Personal Data Export
+
+Provide an account data export option
+within Privacy & Data.
+
+Use supported secure export capabilities.
+
+Where appropriate, include:
+
+- Personal profile information
+- Account preferences
+- Activity history
+- Reading library
+- Reading sessions
+- Objectives
+- Commitments
+- Reflections
+- Weekly reviews
+- XP and achievements
+- Relevant consent information
+- Appropriate membership information
+
+Export only the requesting user's
+authorised information.
+
+Exclude:
+
+- Authentication secrets
+- Internal security credentials
+- Other users' private information
+- Unnecessary third-party identifiers
+- Raw payment credentials
+
+Use a practical machine-readable format
+such as JSON or appropriate CSV files.
+
+Require appropriate authentication.
+
+Prevent publicly accessible export URLs.
+
+Do not require Pro to access personal data.
+
+---
+
+## 67. Account Deletion
+
+Provide a clear account deletion process.
+
+Require appropriate authentication
+and explicit confirmation.
+
+Explain:
+
+- What information will be deleted.
+- What information may require retention.
+- What happens to activity history.
+- What happens to friendships.
+- What happens to subscriptions.
+- Whether deletion is reversible.
+
+Coordinate deletion with supported
+Base44 authentication capabilities.
+
+Do not simply remove the Profile while
+leaving an active account and private records.
+
+Do not leave genuine recurring billing
+active unintentionally.
+
+Handle relevant provider cancellation
+or deletion requirements safely.
+
+Do not claim deletion is complete if
+external systems still require action.
+
+---
+
+## 68. Deletion Dependencies
+
+Audit related records across all
+existing entities.
+
+Determine appropriate treatment for:
+
+- Owned personal records
+- Reading history
+- XP transactions
+- Achievements
+- Friendship relationships
+- Invitations
+- Social summaries
+- Reports
+- Blocks
+- Subscription references
+- Consent records
+- Export files
+- Cached information
+
+Do not delete another user's legitimate
+private records through a relationship cascade.
+
+Preserve only appropriately justified
+security, billing or legal records.
+
+Document retention and deletion limitations.
+
+---
+
+# PART FOURTEEN — FOUNDER ADMINISTRATION
+
+## 69. Administrator Security
+
+Restrict founder functionality to
+explicitly authorised administrators.
+
+Use trusted role information.
+
+Do not rely on:
+
+- User-editable Profile fields
+- Email string comparisons alone
+- Hidden navigation
+- Client-side boolean flags
+- Hardcoded frontend identifiers
+
+Standard users must not grant
+themselves administrative access.
+
+Protect all administrative backend operations.
+
+Review existing App Users roles.
+
+Identify accounts with unexpected
+administrative privileges.
+
+Do not automatically revoke genuine
+founder access without a safe recovery plan.
+
+---
+
+## 70. User Management
+
+Preserve or refine the existing
+founder administration capability.
+
+Provide appropriate administrative visibility:
+
+- Internal account identifier
+- Username
+- Account status
+- Onboarding status
+- Age eligibility category where necessary
+- Membership status
+- Beta entitlement expiry
+- Relevant security status
+
+Avoid displaying unnecessary:
+
+- Full dates of birth
+- Phone numbers
+- Private reflections
+- Diary contents
+- Reading notes
+- Detailed activity contents
+
+Use aggregate information for routine
+product administration.
+
+Do not introduce unrestricted founder
+browsing of private user histories.
+
+---
+
+## 71. Administrative Audit Logging
+
+Record relevant sensitive administrative actions.
+
+Examples:
+
+- Complimentary Pro grant
+- Complimentary Pro revocation
+- Account suspension
+- Account restoration
+- Ownership correction
+- Duplicate profile resolution
+- Permission changes
+- Account deletion processing
+
+Include appropriate:
+
+- Acting administrator
+- Affected account
+- Action type
+- Timestamp
+- Reason
+- Outcome
+
+Protect audit records against
+ordinary client modification.
+
+Do not include unnecessary private content.
+
+---
+
+## 72. Privacy-Conscious Founder Analytics
+
+Reuse existing analytics functionality.
+
+Where lawfully and appropriately supported,
+provide aggregate measures such as:
+
+- Registered accounts
+- Completed onboarding
+- Active complimentary Pro accounts
+- Paid Pro accounts
+- Account verification status
+- Relevant application errors
+- Feature adoption where permitted
+- Retention where permitted
+
+Respect optional analytics preferences.
+
+Do not count test accounts as genuine users.
+
+Do not count complimentary members
+as paying subscribers.
+
+Do not fabricate statistics.
+
+Clearly identify unavailable metrics.
+
+---
+
+# PART FIFTEEN — DESIGN & ACCESSIBILITY
+
+## 73. Preserve MAXX Design
+
+The existing visual identity is approved.
+
+Preserve:
+
+- Today dashboard
+- Existing routine card
+- Primary navigation
+- Mobile navigation
+- Multicoloured Diary calendar
+- Existing 18-week Progress graph
+- Reading library
+- Activity interfaces
+- Existing general Profile structure
+- Existing MAXX Pro identity
+
+Do not redesign unrelated pages.
+
+---
+
+## 74. Design Tokens
+
+Maintain the established colour palette:
+
+Main background: #131715
+
+Secondary surfaces: #222A23
+
+Primary accent: #D6EBAA
+
+Secondary accent: #7D925F
+
+Primary text: #F1F2EB
+
+Secondary text: #A4AFA5
+
+Borders: #343F35
+
+Preserve existing typography.
+
+Preserve the approved lowercase m. icon.
+
+Use restrained visual transitions.
+
+Maintain a premium, minimal
+personal development aesthetic.
+
+---
+
+## 75. Accessibility Baseline
+
+All new V1.7 interfaces must support
+appropriate basic accessibility.
+
+Include:
+
+- Accessible form labels
+- Keyboard navigation
+- Visible focus states
+- Appropriate text contrast
+- Clear validation messages
+- Screen-reader-friendly controls
+- Suitable touch target sizes
+- Browser zoom and text scaling
+- Password manager compatibility
+- Reduced-motion support
+
+Do not rely solely on colour
+to communicate errors or account status.
+
+The comprehensive application-wide
+accessibility release remains outside
+V1.7 scope.
+
+Do not claim complete WCAG compliance
+without appropriate testing.
+
+---
+
+# PART SIXTEEN — TESTING & ACCEPTANCE CRITERIA
+
+## 76. Testing Environment
+
+Use synthetic accounts and records.
+
+Do not use unrelated genuine user information
+for security or regression testing.
+
+Use independent authenticated sessions.
+
+Required account scenarios:
+
+- New standard adult account A
+- New standard adult account B
+- Existing adult account
+- Administrator
+- Complimentary Pro account
+- Under-18 eligibility test account
+- Under-13 rejected registration
+- Unverified account
+
+Where independent sessions cannot
+be tested automatically, provide
+precise manual testing instructions.
+
+Do not claim successful tests that
+were not genuinely performed.
+
+---
+
+## 77. Multi-Account Isolation Tests
+
+Create clearly distinguishable synthetic
+test records for two independent users.
+
+Account A:
+
+- Unique username
+- Distinct avatar
+- Movement activity
+- Reading activity
+- Personal objective
+- Reflection
+- Known XP balance
+
+Account B:
+
+- Different username
+- Different avatar
+- Numeracy activity
+- Still activity
+- Different reading list
+- Different reflection
+- Different XP balance
+
+Verify that:
+
+- Each user sees only their own private data.
+- Each user loads their own Profile.
+- Each user has independent XP.
+- Each user has independent preferences.
+- Each user has independent history.
+- Both accounts remain authenticated.
+- Logging out of A does not log out B.
+- Refreshing does not load another profile.
+- Account switching clears previous data.
+- Pending requests cannot leak stale data.
+- Administrators load their own normal
+  personal dashboard correctly.
+
+---
+
+## 78. Direct Access Security Tests
+
+For each applicable private entity:
+
+Attempt authorised access as the owner.
+
+Attempt unauthorised access as another
+standard authenticated account.
+
+Test:
+
+- Read by record ID
+- List records
+- Filter records
+- Create with another owner ID
+- Update another user's record
+- Delete another user's record
+- Reference another user's related record
+- Access protected fields
+- Request another user's export
+
+Unauthorised requests must be denied
+or return no restricted information.
+
+Test actual backend access controls,
+not only the visible frontend.
+
+Do not expose genuine private data
+during testing.
+
+---
+
+## 79. Profile Creation Tests
+
+Verify:
+
+- New registration creates one Profile.
+- Repeated login does not create duplicates.
+- Refresh does not create duplicates.
+- Multiple tabs do not create duplicates.
+- Interrupted onboarding resumes.
+- Existing profiles retain their values.
+- Duplicate usernames are rejected.
+- Simultaneous username requests are handled.
+- Changing username preserves ownership.
+- Missing profile pictures use default avatars.
+
+Test duplicate profile resolution using
+synthetic records before migration.
+
+---
+
+## 80. Authentication Tests
+
+Verify supported functionality:
+
+- Email registration
+- Email verification
+- Returning email login
+- Password recovery
+- Google sign-in
+- Apple sign-in
+- Authentication cancellation
+- Authentication errors
+- Logout
+- Session expiry
+- Returning user Profile resolution
+- Incomplete onboarding
+
+Where genuinely supported, also test:
+
+- Account linking
+- Recovery phone verification
+- Passkey registration
+- Passkey authentication
+- Recovery method removal
+
+Mark unsupported methods accurately.
+
+Do not simulate successful authentication.
+
+---
+
+## 81. Age Eligibility Tests
+
+Test:
+
+- User aged 12
+- User aged exactly 13
+- User aged 17
+- User aged exactly 18
+- Invalid date
+- Future date
+- Leap-day birthday
+- Missing date of birth
+- Existing adult_confirmed without date of birth
+- Registration through Apple or Google
+
+Verify underage account restrictions.
+
+Verify that user-editable preferences
+cannot override age restrictions.
+
+Verify that Pro entitlement cannot
+override age restrictions.
+
+Verify date of birth is not exposed
+through social or analytics responses.
+
+---
+
+## 82. Privacy Tests
+
+Verify:
+
+- New profiles are private.
+- Username discovery is disabled by default.
+- Optional analytics are disabled by default.
+- Eligible users can actively opt in.
+- Declining analytics does not block core access.
+- Consent withdrawal stops optional collection.
+- Consent records persist.
+- Under-18 restrictions are enforced.
+- Private diary content is not included
+  in product analytics.
+- Contact details are not exposed socially.
+- Data export contains only authorised data.
+
+---
+
+## 83. Progression Security Tests
+
+Verify users cannot directly:
+
+- Change lifetime XP.
+- Award themselves achievements.
+- Mark milestones as earned.
+- Change verified personal bests.
+- Manipulate derived account levels.
+- Modify leaderboard statistics.
+
+Verify legitimate activities continue
+to award approved XP correctly.
+
+Verify duplicate submissions do not
+duplicate rewards.
+
+Verify existing XP survives migration.
+
+Verify upgrading or receiving beta
+access does not modify XP.
+
+---
+
+## 84. Membership Security Tests
+
+Verify:
+
+- Free users cannot call Pro-only endpoints.
+- Active Pro users receive eligible access.
+- Complimentary Pro activates correctly.
+- Complimentary expiry works.
+- Complimentary revocation works.
+- Beta grants do not affect revenue metrics.
+- Standard users cannot grant themselves Pro.
+- Expired members retain personal records.
+- Paid membership is not accidentally removed
+  when complimentary membership expires.
+- Age restrictions override Pro entitlements.
+- Test payments do not become live payments.
+
+---
+
+## 85. Social Security Tests
+
+Verify:
+
+- Private users are not discoverable by default.
+- Eligible opt-in discovery works.
+- Blocked users cannot interact.
+- Restricted invitation tokens remain hidden.
+- Invitation links resolve securely.
+- Invalid invitations are rejected.
+- Unauthorised users cannot retrieve
+  restricted FriendProgress information.
+- Membership expiry removes social access.
+- Privacy withdrawal removes social access.
+- Under-18 restrictions cannot be bypassed.
+
+Independently verify the earlier invitation
+field-masking changes using separate accounts.
+
+---
+
+## 86. Regression Testing
+
+Ensure V1.7 does not break existing:
+
+- Today routine
+- Daily Movement logging
+- Numeracy
+- Still
+- Deep
+- Reading sessions
+- Reading library
+- Currently reading profile information
+- Diary calendar
+- Progress graph
+- Reflection
+- Daily priority
+- Objectives
+- Commitments
+- Weekly reviews
+- XP rewards
+- Milestones
+- Existing streak calculations
+- Existing membership interface
+
+Do not redesign or independently modify
+these features during this release.
+
+Test relevant mobile and desktop layouts.
+
+---
+
+# PART SEVENTEEN — SCOPE PROTECTION
+
+## 87. Excluded Functionality
+
+Do not introduce:
+
+- Strava synchronisation
+- Garmin integration
+- Apple Health integration
+- New training activities
+- New learning modules
+- New numeracy mechanics
+- Interactive XP notification redesign
+- New streak calculation rules
+- Application-wide accessibility redesign
+- AI coaching
+- Additional premium analytics
+- New subscription pricing
+- Native mobile applications
+- Public social feeds
+- Direct messaging
+- Global leaderboards
+
+These belong to subsequent approved releases.
+
+V1.7 must focus on platform foundations.
+
+Do not allow scope expansion to compromise
+completion of the critical account issue.
+
+---
+
+# PART EIGHTEEN — IMPLEMENTATION SEQUENCE
+
+## 88. Complete Release Sequence
+
+Perform this as one coherent implementation
+release with internally ordered dependencies.
+
+### Phase 1 — Root-Cause Investigation
+
+- Inspect existing account identity.
+- Inspect Profile creation and queries.
+- Inspect actual user roles.
+- Inspect ownership and permissions.
+- Identify the shared-account cause.
+- Identify existing security vulnerabilities.
+
+### Phase 2 — Secure Account Foundations
+
+- Implement authoritative identity resolution.
+- Implement independent Profile handling.
+- Implement cache isolation.
+- Enforce private record ownership.
+- Protect backend functions.
+- Establish safe migration logic.
+
+### Phase 3 — Authentication & Onboarding
+
+- Reuse native supported login providers.
+- Complete Apple and Google interfaces.
+- Implement required verification.
+- Implement supported recovery.
+- Implement age eligibility.
+- Implement mandatory usernames.
+- Implement optional profile images.
+- Implement resumable onboarding.
+
+### Phase 4 — Privacy & Security
+
+- Implement private defaults.
+- Implement privacy information.
+- Implement consent management.
+- Implement account settings.
+- Implement data export and deletion.
+- Protect server-controlled progression.
+
+### Phase 5 — Membership & Social Security
+
+- Secure existing Subscription ownership.
+- Establish trusted entitlement evaluation.
+- Implement complimentary beta access.
+- Enforce social permissions.
+- Verify invitation security.
+- Apply age restrictions.
+
+### Phase 6 — Verification
+
+- Perform relevant automated tests.
+- Perform supported security checks.
+- Perform regression checks.
+- Prepare independent multi-account tests.
+- Produce migration and rollback information.
+- Produce final implementation report.
+
+Prioritise earlier dependencies over
+later optional enhancements.
+
+If an external capability is unavailable,
+complete all independent supported work
+and report the exact remaining blocker.
+
+Do not stop the entire release because
+an optional authentication provider
+or recovery method is unsupported.
+
+Do not introduce insecure substitutes.
+
+---
+
+## 89. Completion Standard
+
+A feature is complete only when:
+
+- It performs its actual intended action.
+- Data persists correctly.
+- Relevant ownership is verified.
+- Permissions are enforced.
+- Foreseeable failures are handled.
+- Existing records are preserved.
+- Related interfaces remain consistent.
+- Relevant tests have been performed.
+
+Do not use visual completion as
+a substitute for technical completion.
+
+---
+
+## 90. Final Implementation Report
+
+After implementation, produce a concise
+but technically specific report.
+
+Include:
+
+### Root Cause
+
+- Exact cause of the shared-account issue.
+- Evidence supporting the diagnosis.
+- Whether genuine cross-account exposure
+  was confirmed.
+
+### Database
+
+- Existing entities reused.
+- Entities added if genuinely necessary.
+- Ownership mechanisms.
+- Schema changes.
+- Migration decisions.
+- Duplicate and ambiguous records.
+
+### Security
+
+- Permission changes.
+- Protected progression fields.
+- Privileged backend function changes.
+- Administrative access controls.
+- Social data protections.
+
+### Authentication
+
+- Working supported login methods.
+- Verification implementation.
+- Recovery implementation.
+- Account linking availability.
+- Passkey availability.
+- SMS recovery availability.
+- Required manual configuration.
+
+### Privacy
+
+- Privacy defaults.
+- Age eligibility safeguards.
+- Analytics consent.
+- Data export.
+- Account deletion.
+- Outstanding legal review requirements.
+
+### Membership
+
+- Subscription ownership.
+- Pro entitlement enforcement.
+- Complimentary beta access.
+- Payment test-mode preservation.
+
+### Testing
+
+- Tests genuinely performed.
+- Tests passed.
+- Tests failed.
+- Tests that could not be performed.
+- Required independent-account tests.
+
+### Deployment
+
+- Existing functionality preserved.
+- Required founder actions.
+- Outstanding launch blockers.
+- Required platform upgrades if any.
+- Backup and migration requirements.
+- Rollback procedure.
+
+Use the following completion classifications:
+
+IMPLEMENTED AND TESTED
+
+IMPLEMENTED BUT UNVERIFIED
+
+BLOCKED BY PLATFORM LIMITATION
+
+REQUIRES MANUAL CONFIGURATION
+
+REQUIRES FOUNDER APPROVAL
+
+REQUIRES PRIVACY OR LEGAL REVIEW
+
+Do not describe MAXX as production-ready
+while critical account isolation,
+security or data integrity issues remain.
+
+Do not publish automatically.
+
+Do not switch payments to live mode.
+
+---
+
+# FINAL DEVELOPMENT PRINCIPLE
+
+MAXX must provide every user with a secure,
+independent and meaningful personal
+development experience.
+
+One authenticated identity.
+
+One authoritative profile.
+
+Independent personal records.
+
+Protected progression.
+
+Transparent privacy.
+
+Secure access.
+
+Build complete systems.
+
+Resolve underlying causes.
+
+Preserve existing functionality.
+
+Protect user trust.
+
+Quality over quantity.
+
+Better than yesterday.
+
+maxx.
